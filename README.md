@@ -22,6 +22,7 @@ and submit by opening a pull request into this repository.
 - [Using the platform API](#using-the-platform-api)
 - [Declaring authority](#declaring-authority)
 - [Testing](#testing)
+- [Known gaps and workarounds](#known-gaps-and-workarounds)
 - [Publishing with Zephyr](#publishing-with-zephyr)
 - [Judging criteria](#judging-criteria)
 - [Reference](#reference)
@@ -485,6 +486,11 @@ pnpm exec tap-miniapp-test doctor    # diagnose the test setup
 pnpm exec tap-miniapp-test scaffold --check
 ```
 
+> **`pnpm test` does not pass from a plain terminal**, including on a freshly generated
+> project. The Test Lab injects a session file that nothing outside TAP can supply, so the
+> suite fails with `TAP_MINIAPP_TEST_SESSION_FILE is missing`. That is expected, not a broken
+> starter — see [Known gaps and workarounds](#known-gaps-and-workarounds).
+
 `tap.test.json` declares profiles and a matrix. Profiles can deny authority so you can
 prove your miniapp degrades gracefully — `permissionScenario` accepts `default`,
 `all-denied`, `read-only`, `http-denied`, or `deny:<action-id>`. Capabilities are named
@@ -495,6 +501,126 @@ import { expect, test } from '@theaiplatform/miniapp-sdk/testing/rstest';
 ```
 
 Details: [Testing](https://docs.theaiplatform.app/miniapps/testing)
+
+---
+
+## Known gaps and workarounds
+
+Places where the tooling's behaviour and the documentation don't line up yet. Observed
+against `@theaiplatform/miniapp-sdk` **0.7.0**; check whether one still applies before
+relying on a workaround.
+
+### `pnpm test` cannot pass locally
+
+Straight after `pnpm create tap-miniapp`, before you write any code of your own, `pnpm test`
+fails every starter test with:
+
+```
+TAP_MINIAPP_TEST_SESSION_FILE is missing. Start this suite from The AI Platform Miniapp Test Lab.
+```
+
+The Test Lab supplies that session file and nothing outside TAP can, so there is no local
+invocation that turns the suite green. [`AGENTS.md`](./AGENTS.md) §7 asks that "`pnpm test`
+passes, or the README explains precisely why a test is skipped" — running it from the Test Lab
+satisfies the first branch; noting this gap satisfies the second.
+
+Use these as the local signals instead, and run the suite from the Test Lab for a real pass:
+
+```bash
+pnpm exec tap-miniapp check           # descriptor validates
+pnpm exec tap-miniapp-test doctor     # "ready for <version>"
+pnpm exec tap-miniapp-test matrix     # profile resolves to your surface + target
+pnpm typecheck && pnpm typecheck:tap  # the tests at least compile
+```
+
+### Renaming a contribution leaves the generated test descriptor stale
+
+`tap.test.json` is generated, and its profile IDs embed a hash derived from the contribution
+ID and target (`<surface-id>-<target>-<hash>`). The generated e2e tests then hardcode both the
+surface ID *and* that hash. Rename a contribution in `tap-miniapp.config.ts` and the
+descriptor and tests still point at a surface that no longer exists.
+
+Two things make it easy to miss:
+
+- `tap-miniapp-test scaffold --check` reports `preserved`, not drift — it does not detect the
+  mismatch.
+- `tap-miniapp-test scaffold` will not overwrite an existing descriptor, so re-running it
+  changes nothing.
+
+Delete the descriptor so scaffold regenerates it, then diff to confirm only the IDs moved:
+
+```bash
+cp tap.test.json /tmp/tap.test.json.bak
+rm tap.test.json
+pnpm exec tap-miniapp-test scaffold           # recreates it with the new IDs
+pnpm exec tap-miniapp-test matrix             # note the new profile ID
+diff /tmp/tap.test.json.bak tap.test.json     # nothing but the IDs should differ
+```
+
+Then update the hardcoded IDs in `tests/e2e/*.tap.ts` to the new profile ID. Two traps there:
+
+- The generated smoke test writes its surface/target pair as a **literal** `\u0000` escape
+  (`"<surface>\u0000<target>"`). Editors and scripts that normalise escape sequences will not
+  match it; operate on the raw bytes.
+- Starter tests asserting on the scaffold's identity card (`starter-identity.tap.ts` checks
+  `getByTestId('starter-surface')`) stop being meaningful once you replace the starter surface.
+  Rewrite them against your own UI rather than patching their IDs.
+
+`tap.test.json` is generated but is not on [`AGENTS.md`](./AGENTS.md) §4's do-not-hand-edit
+list. Treat it as generated regardless.
+
+### The initializer's `.gitignore` is incomplete
+
+[`AGENTS.md`](./AGENTS.md) §4 asks that `.gitignore` cover `.tap-package` and says the
+initializer sets this up. The generated file actually contains only:
+
+```
+.tap-build
+dist
+node_modules
+*.tsbuildinfo
+```
+
+`.tap-package` is missing, and the build also creates a `.turbo` directory that is not ignored
+at all. An empty directory never appears in `git status`, so this can go unnoticed until
+something lands in one of them. Add both up front:
+
+```
+.tap-build
+.tap-package
+.turbo
+dist
+node_modules
+*.tsbuildinfo
+```
+
+### The starter config in this README is not quite the generated one
+
+The [authoring config](#the-authoring-config) example above shows a `presentation.categories`
+entry, but the generated `tap-miniapp.config.ts` has no `categories` key. It is a valid
+optional field — up to three values from the closed taxonomy listed in that section — you just
+have to add it yourself:
+
+```ts
+presentation: {
+  name: 'My Miniapp',
+  description: '…',
+  categories: ['utilities'],
+},
+```
+
+`tap-miniapp-test` also has a `migrate` subcommand (supporting `--dry-run`) alongside
+`doctor`, `list`, `matrix`, and `scaffold`, which the [Testing](#testing) section does not
+list.
+
+### The shipped stylesheet is precompiled
+
+`@theaiplatform/miniapp-sdk/ui/styles.css` is a precompiled bundle, so an arbitrary Tailwind
+utility class such as `grid-cols-3` is not guaranteed to be in it and may silently do nothing.
+Either build your own Tailwind v4 stylesheet from
+`@theaiplatform/miniapp-sdk/ui/tailwind.css`, or keep layout in inline styles and let the SDK
+components carry the visual identity. Either way take colour from components and tokens rather
+than hard-coding it, so `installMiniAppAppearanceSync()` can drive light and dark.
 
 ---
 
