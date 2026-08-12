@@ -1,132 +1,117 @@
-# Tic Tac Toe — TAP Render Contest
+# TAP Miniapp Workspace
 
-A two-player tic tac toe board that mounts in The AI Platform's left workspace rail.
-Hot-seat play, running score, and **zero declared permissions**.
-
-## What it does
-
-Two people share one board. Click a square to place your mark, X first. The miniapp
-derives the outcome from the board on every render — win, draw, or whose turn it is — and
-shows it in a status bar that turns `success` when someone takes a line. The winning three
-squares are highlighted. A running tally of X wins, O wins, and draws sits under the board.
-
-- **New round** clears the board and keeps the tally
-- **Reset scores** clears both
-
-## Layout
+Each miniapp lives in its own subfolder here. This file covers what applies to all of them —
+prerequisites, the build and run loop, how to verify, and the conventions every miniapp in
+this workspace follows. Per-miniapp detail (what it does, its contributions, permissions, and
+identity) belongs in that subfolder's own `README.md`.
 
 ```
-submissions/oscarmendozacode/
-├── README.md      # this file
-└── miniapp/       # the miniapp project
-    ├── tap-miniapp.config.ts        # identity, presentation, the one contribution
-    ├── src/surface.tsx              # the game
-    ├── src/lifecycle.ts
-    ├── tap.test.json                # Test Lab profile + matrix (generated)
+<workspace>/
+├── README.md            # this file
+└── <miniapp-folder>/    # one folder per miniapp
+    ├── README.md        # what this miniapp does, how to run it, its permissions
+    ├── tap-miniapp.config.ts
+    ├── src/
     └── tests/e2e/
-        ├── tic-tac-toe.gameplay.tap.ts   # turn order, illegal moves, win, draw, reset
-        └── tap-surface.smoke.tap.ts      # provenance + mount smoke check
 ```
 
 ## Prerequisites
 
-- Node.js 20+
-- pnpm — the project pins `pnpm@10.33.1` via `packageManager`; `tap-miniapp dev` refuses to
-  run without an exact version. Run pnpm through the project rather than overriding the pin.
-- [The AI Platform desktop app](https://theaiplatform.app)
+The same for every miniapp here:
+
+- **Node.js 20+**
+- **pnpm** — each project pins an exact version via `packageManager`, and `tap-miniapp dev`
+  refuses to run without one. Run pnpm through the project rather than overriding the pin.
+- **[The AI Platform desktop app](https://theaiplatform.app)**
+
+## Create a miniapp
+
+Scaffold with the official initializer rather than hand-rolling a project:
+
+```bash
+pnpm create tap-miniapp <miniapp-folder>
+```
+
+Pass `--publisher-id` / `--organization-id` to reuse an existing publisher or organization
+identity. `packageId`, `publisherId`, and `organizationId` are permanent identities, not
+cosmetic names — keep them stable once a miniapp has been published or installed.
 
 ## Build
 
 ```bash
-cd miniapp
+cd <miniapp-folder>
 pnpm install
 pnpm build
 ```
 
 ## Run it in TAP
 
-1. `cd miniapp && pnpm dev` — starts the watch/rebuild loop (a build loop, not a dev
-   server; there is no port)
-2. In TAP, open **Settings → Miniapps**
-3. Add a **Local Directory** source pointing at
-   `submissions/oscarmendozacode/miniapp/dist`
-4. Open **Tic Tac Toe** from the workspace navigation
+```bash
+cd <miniapp-folder>
+pnpm dev
+```
 
-TAP watches linked local directories automatically — leave `pnpm dev` running and edits to
-`src/` land without a relink or reinstall.
+Leave that running, then link it once:
+
+1. In TAP, open **Settings → Miniapps**
+2. Add a **Local Directory** source pointing at `<miniapp-folder>/dist`
+3. Open the miniapp from the workspace navigation
+
+Link the **`dist`** directory, not the project root — the host reads the built descriptor.
+TAP watches linked directories automatically, so edits to `src/` land without a relink or
+reinstall. Linking is one-time per miniapp.
+
+`pnpm dev` is a build loop, not a dev server; there is no port. Installations report as
+**Refreshing**, **Active**, **Review required**, **Failed**, or **Path unavailable**.
+Narrowing authority reactivates automatically; new or broader authority needs review first.
 
 ## Verify
 
 ```bash
-cd miniapp
-pnpm typecheck                  # passes
-pnpm typecheck:tap              # passes
-pnpm exec tap-miniapp check     # passes — validates the descriptor
+cd <miniapp-folder>
+pnpm typecheck
+pnpm typecheck:tap
+pnpm exec tap-miniapp check          # validates the descriptor
 pnpm exec tap-miniapp-test doctor
-pnpm test                       # see note below
+pnpm test                            # Test Lab only — see below
 ```
 
-**On `pnpm test`:** the e2e suite fails outside TAP with `TAP_MINIAPP_TEST_SESSION_FILE is
+**`pnpm test` outside TAP.** The e2e suites fail with `TAP_MINIAPP_TEST_SESSION_FILE is
 missing`. This is by design, not a broken suite — miniapp e2e tests run inside the TAP
-**Test Lab**, which supplies that session file. `tap-miniapp-test doctor` reports the
-project ready, and `tap-miniapp-test matrix` resolves one profile
-(`tic-tac-toe-surface-desktop-…`, surface mode, `default` permission scenario). Run the
-suite from the Test Lab to execute it for real.
+**Test Lab**, which supplies that session file. `tap-miniapp-test doctor` reporting *ready*
+and `tap-miniapp-test matrix` resolving a profile are the meaningful local signals. Run the
+suites from the Test Lab to execute them for real.
 
-The five gameplay tests cover turn alternation, rejecting a move onto a taken square,
-detecting a win and crediting the score, a full board resolving as a draw, and new-round
-vs. reset-scores semantics.
+## Conventions
 
-## Permissions
+- **Least authority.** Declare only the permission actions and runtime effects the code
+  actually uses, and degrade gracefully when authority is denied. Every miniapp's README
+  states its permissions explicitly, including when the answer is *none*.
+- **No secrets, ever.** Nothing sensitive is committed. Anything credentialled goes through
+  `sdk.credentials` / `sdk.session`, and required environment variables are documented by name
+  only in the relevant README.
+- **Generated artifacts are not hand-edited.** `manifest.tap.json`, `dist/`, `.tap-build/`,
+  `.tap-package/`, `mf-manifest.json`, and `tap.test.json` are derived from
+  `tap-miniapp.config.ts` by the SDK. When a contribution is renamed, regenerate the test
+  descriptor with `pnpm exec tap-miniapp-test scaffold` rather than patching it by hand — the
+  profile IDs contain a derived hash.
+- **Documented API surface only.** `@theaiplatform/miniapp-sdk` and its documented subpaths.
+  Use the host-injected `sdk` from `@theaiplatform/miniapp-sdk/sdk`; no Tauri bindings, no
+  host globals, no hand-written `postMessage`, no private `@zephyrcloudio/*` packages.
+- **Feature-detect optional `sdk` namespaces** (`http`, `terminal`, `printing`,
+  `notifications`, `services`, `credentials`, `vfs`, `mcp`, …) before calling them — they
+  depend on host and target.
+- **Theme and scale come from the host.** Call `installMiniAppAppearanceSync()` and take
+  colour from SDK components and tokens rather than hard-coding it, so light and dark both
+  work.
+- **Build output stays out of Git.** Each project's `.gitignore` covers `dist`, `.tap-build`,
+  `.tap-package`, `.turbo`, `node_modules`, and `*.tsbuildinfo`.
 
-**None.** The miniapp declares no `permission.catalog` actions and no runtime effects. It
-never calls an optional `sdk` namespace, makes no network requests, and writes nothing —
-game state lives in React state for the life of the mount, so a round does not survive
-unmounting. `persistence` is declared `'none'`, which matches that behaviour honestly
-rather than implying durability it does not have.
+## Reference
 
-Nothing to degrade gracefully from: with `permissionScenario: all-denied` the game plays
-identically, because it asks for nothing.
-
-## Environment variables
-
-None. No secrets are committed and none are required.
-
-## Contributions
-
-| Kind         | ID                    | Detail                                                    |
-| ------------ | --------------------- | --------------------------------------------------------- |
-| `ui.surface` | `tic-tac-toe-surface` | `workspace-left` placement, `workspace` scope, `per-workspace` instance policy, `persistence: none` |
-| `miniapp`    | `tic-tac-toe`         | groups the surface above                                   |
-
-Plus `packageContributionProvider()` from the SDK. One `desktop` target on the `webview`
-runtime.
-
-## Identity
-
-Generated by the initializer and stable from here on — these are permanent identities, not
-cosmetic names:
-
-| Field            | Value                                           |
-| ---------------- | ----------------------------------------------- |
-| `packageId`      | `tap_pkg_3cb992a0b5cc4a2791d9a3b9f694ae83`      |
-| `publisherId`    | `publisher_635c7cb132ae40fa9044b1b8f506679b`    |
-| `organizationId` | `organization_bbac93ba627b4553a1da3c2121b6de18` |
-| `namespace`      | `tic-tac-toe`                                   |
-| `slug`           | `tic-tac-toe`                                   |
-
-## Implementation notes
-
-- **Outcome is derived, never stored.** `evaluate(board, turn)` recomputes win/draw/turn
-  from the board on each render, so there is no second copy of game state to fall out of
-  sync with the squares.
-- **Illegal moves are rejected in the handler, not just by `disabled`.** Keyboard and
-  assistive tech can reach a square the mouse cannot, and a settled game must stay settled.
-- **Layout uses inline styles; colour comes from SDK components.** The grid is an inline
-  `display: grid` rather than Tailwind utilities, because the package ships *precompiled*
-  CSS and arbitrary utility classes are not guaranteed to be in that bundle. No colour is
-  hard-coded — `Button` variants (`default` / `secondary` / `outline`) and
-  `MiniAppStatusBar` tones carry every colour, so light and dark themes both work through
-  `installMiniAppAppearanceSync()`.
-- **Squares carry `aria-label`s** describing position and occupancy, and the grid is marked
-  up with `role="grid"` / `role="gridcell"`.
+- [Miniapps documentation](https://docs.theaiplatform.app/miniapps/)
+- [Quickstart](https://docs.theaiplatform.app/miniapps/quickstart)
+- [Manifest and targets](https://docs.theaiplatform.app/miniapps/manifest-and-targets)
+- [Platform API](https://docs.theaiplatform.app/miniapps/platform-api)
+- [Testing](https://docs.theaiplatform.app/miniapps/testing)
+- [Troubleshooting](https://docs.theaiplatform.app/miniapps/troubleshooting)
