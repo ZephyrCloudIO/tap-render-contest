@@ -1,0 +1,52 @@
+{
+  "$schema": "https://the-ai-platform.dev/schemas/tap.test.schema.json",
+  "schemaVersion": 2,
+  "packageId": "tap_pkg_3cb992a0b5cc4a2791d9a3b9f694ae83",
+  "configPath": "rstest.tap.config.ts",
+  "testMatch": [
+    "tests/e2e/**/*.tap.ts"
+  ],
+  "profiles": {
+    "tic-tac-toe-surface-desktop-55e509dd30d92e7f1beda776": {
+      "surface": "tic-tac-toe-surface",
+      "target": "desktop",
+      "mode": "surface",
+      "permissionScenario": "default",
+      "deniedActions": [],
+      "fixtureFiles": [
+        "tests/fixtures/default.seed.json"
+      ],
+      "httpRouteFiles": [
+        "tests/fixtures/default.http-routes.json"
+      ],
+      "requiredOrigins": [],
+      "requiredEffects": [],
+      "nativeServices": false,
+      "credentialSlots": [],
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "locale": "en-US",
+        "timezone": "UTC",
+        "theme": "light",
+        "reducedMotion": true,
+        "seed": 1,
+        "fixedNow": "2026-01-01T00:00:00Z"
+      },
+      "artifacts": {
+        "trace": "failure-only",
+        "screenshots": "always"
+      }
+    }
+  },
+  "matrix": [
+    {
+      "id": "tic-tac-toe-surface-desktop-55e509dd30d92e7f1beda776",
+      "profile": "tic-tac-toe-surface-desktop-55e509dd30d92e7f1beda776",
+      "capabilities": []
+    }
+  ],
+  "waivers": []
+}
