@@ -1,6 +1,6 @@
 # TAP RenderATL Contest
 
-A build contest from [Zephyr Cloud](https://zephyr-cloud.io): ship the best miniapp
+A build contest from [Zephyr](https://zephyr-cloud.io): ship the best miniapp
 running inside [The AI Platform](https://theaiplatform.app) (TAP).
 
 You scaffold with [`create-tap-miniapp`](https://www.npmjs.com/package/create-tap-miniapp),
@@ -22,7 +22,7 @@ and submit by opening a pull request into this repository.
 - [Using the platform API](#using-the-platform-api)
 - [Declaring authority](#declaring-authority)
 - [Testing](#testing)
-- [Publishing with Zephyr](#publishing-with-zephyr)
+- [Publishing with Zephyr Cloud](#publishing-with-zephyr-cloud)
 - [Judging criteria](#judging-criteria)
 - [Reference](#reference)
 - [Getting help](#getting-help)
@@ -498,7 +498,7 @@ Details: [Testing](https://docs.theaiplatform.app/miniapps/testing)
 
 ---
 
-## Publishing with Zephyr
+## Publishing with Zephyr Cloud
 
 Linking a local `dist/` directory is enough to enter the contest. If you want a real
 release with live updates, publish through Zephyr Cloud.
@@ -525,11 +525,11 @@ export default defineTapMiniapp({
 pnpm exec tap-miniapp publish
 ```
 
-The adapter validates your Zephyr coordinates before authenticating, maps one verified
+The adapter validates your Zephyr Cloud coordinates before authenticating, maps one verified
 package to one TAP release envelope, and publishes every declared target. **It requires a
 clean Git worktree by default.**
 
-Zephyr docs: [docs.zephyr-cloud.io](https://docs.zephyr-cloud.io) ·
+Zephyr Cloud docs: [docs.zephyr-cloud.io](https://docs.zephyr-cloud.io) ·
 TAP side: [Deploy and live update](https://docs.theaiplatform.app/miniapps/deploy-and-live-update)
 
 ---
