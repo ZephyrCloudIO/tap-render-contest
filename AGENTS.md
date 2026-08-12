@@ -2,7 +2,7 @@
 
 Instructions for coding agents working in this repository.
 
-This repository hosts the **TAP RenderATL Contest** from Zephyr Cloud. Contenders build a
+This repository hosts the **TAP RenderATL Contest** from Zephyr. Contenders build a
 miniapp for The AI Platform (TAP) and submit it as a pull request. If you are an agent
 helping a contender, the rules below are **hard constraints**, not suggestions. Violating
 them invalidates the submission.
@@ -107,7 +107,8 @@ Technical rules:
   payloads to the parent frame.
 - Do **not** use `@zephyrcloudio/app-sdk` or other `@zephyrcloudio/*` internal packages.
   They are private and not part of the public authoring surface. The one exception is
-  `@zephyrcloudio/miniapp-zephyr-publisher`, if the contender chooses to publish via Zephyr.
+  `@zephyrcloudio/miniapp-zephyr-publisher`, if the contender chooses to publish via Zephyr
+  Cloud.
 - Feature-detect optional `sdk` namespaces (`http`, `terminal`, `printing`, `notifications`,
   `services`, `credentials`, `vfs`, `mcp`, …) before calling them.
 - Do not hand-edit generated artifacts: `manifest.tap.json`, `dist/`, `.tap-build/`,
