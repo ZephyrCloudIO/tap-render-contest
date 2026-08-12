@@ -18,6 +18,7 @@ harness. Submit by opening a pull request into this repository.
 - [What is a TAP miniapp?](#what-is-a-tap-miniapp)
 - [Prerequisites](#prerequisites)
 - [Quickstart](#quickstart)
+- [Loading your miniapp into TAP](#loading-your-miniapp-into-tap)
 - [What the initializer generates](#what-the-initializer-generates)
 - [The authoring config](#the-authoring-config)
 - [Using the platform API](#using-the-platform-api)
@@ -111,8 +112,8 @@ for the full model.
 - **Node.js 20+**
 - **pnpm**, pinned to an exact version. Generated projects pin `packageManager`, and
   `tap-miniapp dev` refuses to run without an exact `pnpm@x.y.z`.
-- **The AI Platform desktop app** — [download it](https://theaiplatform.app). You need it
-  to link and run your miniapp.
+- **The AI Platform desktop app**, plus an account and at least one workspace. See
+  [Loading your miniapp into TAP](#loading-your-miniapp-into-tap).
 - React 19 and TypeScript knowledge. The starter is React + TS.
 
 ---
@@ -128,18 +129,9 @@ pnpm dev
 `pnpm create tap-miniapp` generates the project, installs exact dependencies, validates the
 typed authoring config, and assembles a portable package into `dist/`.
 
-Then link it once, inside TAP:
-
-1. Open **Settings → Miniapps**.
-2. Add a **Local Directory** source.
-3. Select your `my-miniapp/dist` directory.
-4. Open the miniapp from the workspace navigation.
-
-TAP watches every linked local directory automatically. There is no host-side watch switch
-and no reinstall step after a successful build — leave `pnpm dev` running and your changes
-land. Installations report as **Refreshing**, **Active**, **Review required**, **Failed**,
-or **Path unavailable**. Removing permissions or narrowing authority activates
-automatically; new or broader authority needs review first.
+`pnpm dev` builds once, then watches and rebuilds into `dist/`. Leave it running while you
+work — see [Loading your miniapp into TAP](#loading-your-miniapp-into-tap) for how to get
+that output on screen.
 
 Full walkthrough: [Quickstart](https://docs.theaiplatform.app/miniapps/quickstart).
 
@@ -205,6 +197,140 @@ pnpm exec tap-miniapp create chat-block \
   --specialist query-expert \
   --primitive report          # table | report | notice
 ```
+
+---
+
+## Loading your miniapp into TAP
+
+Building a package is only half of it. This is how you get your own miniapp running inside
+The AI Platform so you can see it, and so a judge can too.
+
+### 1. Install The AI Platform and sign in
+
+Download the desktop app from [theaiplatform.app/download](https://theaiplatform.app/download),
+which detects your platform automatically. Direct links:
+
+| Platform | Artifact | Requirement |
+| --- | --- | --- |
+| macOS (Apple Silicon) | [`.dmg`](https://downloads.theaiplatform.app/release-artifacts/tap/prod/macos/the-ai-platform-macos-arm64.dmg) | macOS 14 (Sonoma) or later |
+| Windows (x64) | [`.msi`](https://downloads.theaiplatform.app/release-artifacts/tap/prod/windows/the-ai-platform-windows-x64.msi) | Windows 10 or later |
+| Linux (x86_64) | [AppImage](https://downloads.theaiplatform.app/release-artifacts/tap/prod/linux/the-ai-platform-linux-x64.appimage) | — |
+
+Launch it, create your account, and sign in.
+
+### 2. Make sure you have an active workspace
+
+**This is not optional.** Miniapp settings require a signed-in user, and the installed
+miniapp registry is workspace-scoped — with no workspace open you get
+_"Open a workspace to inspect installed miniapps and their UI surfaces."_ instead of your
+package. First-run setup walks you through creating one; if you skipped it, create or open a
+workspace before continuing.
+
+### 3. Open Miniapps settings
+
+Miniapps live in your **user** settings, not workspace settings. Two ways in:
+
+- Click your **avatar**, then **Profile** or **Preferences** — either lands you in
+  **User settings** — and pick **Miniapps** from the settings sidebar.
+- Or, from the workspace rail, click **Apps** and choose **Manage apps**, which opens the
+  same screen directly.
+
+The screen has three tabs: **Installed**, **Discover**, and **Custom**. Your own miniapp is
+a custom package, so go to **Custom**.
+
+### 4. Add your package
+
+Under **Add a custom package** you can install from four sources. Custom packages always
+install as **Untrusted** — that is expected for a contest entry.
+
+**Local directory** — the normal loop while developing.
+
+1. Choose the **Local directory** source.
+2. Set **Package directory** to your built output, e.g. `my-miniapp/dist`. Use **Browse**,
+   or drag the folder onto the drop zone.
+3. Pick an **Installation scope**: your active workspace, or **Your account**.
+4. Click **Discover packages**. TAP reads `manifest.tap.json` and lists what it found.
+5. Select your package and click **Install package**.
+
+**Zephyr** — for a package you published to Zephyr Cloud.
+
+1. Choose the **Zephyr** source.
+2. Paste your deployment or dashboard link into **Zephyr URL**. TAP resolves every miniapp
+   in the linked micro-frontend graph and pins the right selector itself.
+3. Choose an **Update policy**: **Pinned version**, **Update on next launch**, or **OTA**.
+4. Click **Install package**.
+
+The other two sources, **npm** and **Local ZIP**, work the same way if you would rather
+distribute your entry that way.
+
+> Point at the **assembled package directory** (`tapMiniapp.output`, `dist` by default) — not
+> your project root, and not `.tap-build/`. Discovery looks for `manifest.tap.json`.
+
+### 5. Grant its permissions
+
+A freshly installed miniapp can be visible but inert until authority is granted. Nothing
+you declared is granted implicitly.
+
+1. Go to the **Installed** tab.
+2. Find your miniapp and click **Details**.
+3. On the **Overview** tab, find **Package permissions**.
+4. Flip **Grant all** — it reads **All granted** once every eligible action is on. You can
+   also grant individually; each action toggles between **Grant to me** and
+   **Granted to you**.
+
+You should see **Package permissions updated.** If an action stays denied, its scope is not
+available in your current context — open the right workspace or channel and try again.
+If the rail's **Apps** menu says **Installed apps need permissions.**, this step is what it
+is asking for.
+
+A miniapp with no `permission.catalog` shows _"This package declares no permission
+catalog."_ — that is correct for the capability-free starter, and nothing needs granting.
+
+### 6. Open it from the workspace
+
+Go back to your workspace. A `workspace-left` surface is **pinned to the workspace rail
+automatically** on install, so your miniapp appears as an icon in the left rail — click it.
+
+If you do not see it, open the rail's **Apps** menu and look under **Workspace apps**, then
+pin it.
+
+Your icon comes from the contribution's `iconAssets`, falling back to the package-level
+`presentation.iconAssets`. With neither, you get a generic window glyph. Icon URLs must be
+host-brokered or loopback and end in `.png` or `.svg`; a hotlinked remote icon silently
+falls back to the glyph.
+
+**Placement decides where it shows up.** The starter uses `workspace-left`, which is why
+it lands in the rail:
+
+| `placement` | Where it appears |
+| --- | --- |
+| `workspace-left` | Left workspace rail icon, pinned on install |
+| `route` | Rail-eligible, same as above |
+| `chat-right` | A tab in the conversation's right side panel |
+| `channel-apps` | Channel apps / toolbar; needs a `channel` contribution scope |
+| `settings` | Listed under the package's registered capabilities, with an **Open** button |
+| `standalone-window` | Currently treated like a rail surface |
+| `dialog` | **Not rendered.** Avoid it for a contest entry. |
+
+### 7. Iterate
+
+With a linked local directory, leave `pnpm dev` running. TAP watches the directory
+automatically — there is no watch switch to enable and no reinstall step. Your miniapp's
+**Local development** card shows the state:
+
+| Badge | Meaning | What to do |
+| --- | --- | --- |
+| **Watching** | Connected to local builds, healthy | Nothing |
+| **Refreshing** | Applying a changed build | Wait |
+| **Review required** | The build adds or broadens authority, or runs a local service | Click **Review changes**, then **Approve candidate and reload** |
+| **Refresh failed** | Build broke; the previous good one is still live | Fix the build error |
+| **Path unavailable** | The directory moved or is inaccessible | Click **Locate folder…** and re-select it |
+
+A broken build never replaces a working one. Removing permissions or narrowing authority
+activates on its own; new or broader authority always waits for your review.
+
+Stuck? Try [Troubleshooting](https://docs.theaiplatform.app/miniapps/troubleshooting) and
+`pnpm exec tap-miniapp-test doctor`.
 
 ---
 
