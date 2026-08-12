@@ -4,9 +4,10 @@ A build contest from [Zephyr](https://zephyr-cloud.io): ship the best miniapp
 running inside [The AI Platform](https://theaiplatform.app) (TAP).
 
 You scaffold with [`create-tap-miniapp`](https://www.npmjs.com/package/create-tap-miniapp),
-build against
-[`@theaiplatform/miniapp-sdk`](https://www.npmjs.com/package/@theaiplatform/miniapp-sdk),
-and submit by opening a pull request into this repository.
+then build it with
+[`@theaiplatform/miniapp-sdk`](https://www.npmjs.com/package/@theaiplatform/miniapp-sdk) —
+the SDK ships the `tap-miniapp` CLI, the build integration, the UI kit, and the test
+harness. Submit by opening a pull request into this repository.
 
 ---
 
