@@ -76,11 +76,132 @@ pnpm exec tap-miniapp-test doctor
 pnpm test                            # Test Lab only — see below
 ```
 
-**`pnpm test` outside TAP.** The e2e suites fail with `TAP_MINIAPP_TEST_SESSION_FILE is
-missing`. This is by design, not a broken suite — miniapp e2e tests run inside the TAP
-**Test Lab**, which supplies that session file. `tap-miniapp-test doctor` reporting *ready*
-and `tap-miniapp-test matrix` resolving a profile are the meaningful local signals. Run the
-suites from the Test Lab to execute them for real.
+`pnpm test` does **not** pass outside TAP, on a fresh scaffold or otherwise — see
+[Known gaps and workarounds](#known-gaps-and-workarounds) below. `pnpm exec tap-miniapp check`
+plus `tap-miniapp-test doctor` are the meaningful local signals.
+
+## Known gaps and workarounds
+
+Things that cost time on the way to a working miniapp, where the tooling's behaviour and the
+documentation don't line up. Verified against `@theaiplatform/miniapp-sdk` **0.7.0** — check
+whether they still apply before trusting a workaround.
+
+### 1. `pnpm test` fails on a fresh scaffold, and that is expected
+
+Straight after `pnpm create tap-miniapp`, before a line of your own code exists, `pnpm test`
+fails both starter tests with:
+
+```
+TAP_MINIAPP_TEST_SESSION_FILE is missing. Start this suite from The AI Platform Miniapp Test Lab.
+```
+
+Nothing is broken. Miniapp e2e tests run inside the TAP **Test Lab**, which injects that
+session file; there is no way to satisfy it from a plain terminal. The contest checklist asks
+that "`pnpm test` passes, or the README explains precisely why a test is skipped", which reads
+as though a local pass is achievable — it isn't.
+
+**What to do instead.** Treat these as the local signals, and run the suite from the Test Lab
+for a real pass:
+
+```bash
+pnpm exec tap-miniapp check          # descriptor validates
+pnpm exec tap-miniapp-test doctor    # "ready for <version>"
+pnpm exec tap-miniapp-test matrix    # profile resolves to your surface + target
+pnpm typecheck && pnpm typecheck:tap # tests at least compile
+```
+
+### 2. Renaming a contribution silently breaks the test descriptor
+
+This is the big one. `tap.test.json` is **generated**, and its profile IDs embed a hash
+derived from the contribution ID and target — `<surface-id>-<target>-<hash>`. The generated
+e2e tests then hardcode both the surface ID *and* that hash. Rename a contribution in
+`tap-miniapp.config.ts` and all of it goes stale, pointing at a surface that no longer exists.
+
+Two things make it easy to miss:
+
+- `tap-miniapp-test scaffold --check` reports `preserved`, **not** drift. It does not detect
+  the mismatch.
+- `tap-miniapp-test scaffold` also refuses to overwrite an existing descriptor, so simply
+  re-running it changes nothing.
+
+**Workaround** — delete the descriptor so scaffold regenerates it, then diff to confirm only
+the IDs moved:
+
+```bash
+cp tap.test.json /tmp/tap.test.json.bak
+rm tap.test.json
+pnpm exec tap-miniapp-test scaffold          # recreates it with the new IDs
+pnpm exec tap-miniapp-test matrix            # note the new profile ID
+diff /tmp/tap.test.json.bak tap.test.json    # everything else should be unchanged
+```
+
+Then update the hardcoded IDs in `tests/e2e/*.tap.ts` to the new profile ID from `matrix`.
+
+Two traps inside that step:
+
+- The generated smoke test writes its surface/target pair as a **literal** `\u0000` escape
+  (`"<surface>\u0000<target>"`). Editors and tools that normalise escape sequences will fail
+  to match it; `sed` on the raw bytes works.
+- Starter tests that assert on the scaffold's own identity card (e.g. `starter-identity.tap.ts`
+  checking `getByTestId('starter-surface')`) become meaningless once you replace the starter
+  surface. Rewrite them against your own UI rather than patching the IDs.
+
+Relatedly: `tap.test.json` is not on the "do not hand-edit generated artifacts" list in the
+contest's `AGENTS.md`, even though it is generated. Treat it as generated.
+
+### 3. The initializer's `.gitignore` is incomplete
+
+The generated `.gitignore` covers only:
+
+```
+.tap-build
+dist
+node_modules
+*.tsbuildinfo
+```
+
+Missing `.tap-package`, which the contest rules expect to be ignored, and `.turbo`, which the
+build creates. Neither shows up in `git status` if it happens to be empty, so this can sit
+unnoticed until something lands in one of them.
+
+**Workaround** — add both up front:
+
+```
+.tap-build
+.tap-package
+.turbo
+dist
+node_modules
+*.tsbuildinfo
+```
+
+### 4. The documented starter config and the real one differ
+
+The contest README's example `tap-miniapp.config.ts` shows a `presentation.categories` entry,
+but the generated config has no `categories` key at all. It is a valid optional field — up to
+three values from a closed taxonomy (`productivity`, `developer-tools`, `creativity`,
+`communication`, `data-and-analytics`, `business`, `education`, `media-and-entertainment`,
+`utilities`, `other`) — you just have to add it yourself:
+
+```ts
+presentation: {
+  name: 'My Miniapp',
+  description: '…',
+  categories: ['utilities'],
+},
+```
+
+Also undocumented in the testing section: `tap-miniapp-test` has a `migrate` subcommand
+(`--dry-run` supported) alongside `doctor`, `list`, `matrix`, and `scaffold`.
+
+### 5. Styling: the shipped CSS is precompiled
+
+`@theaiplatform/miniapp-sdk/ui/styles.css` is a **precompiled** bundle. Arbitrary Tailwind
+utility classes are not guaranteed to be present in it, so a class like `grid-cols-3` may
+simply do nothing. Either use `@theaiplatform/miniapp-sdk/ui/tailwind.css` with your own
+Tailwind v4 build, or keep layout in inline styles and let SDK components carry the visual
+identity. Take colour from components and tokens rather than hard-coding it, so
+`installMiniAppAppearanceSync()` can drive light and dark.
 
 ## Conventions
 
