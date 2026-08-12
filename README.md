@@ -1,4 +1,4 @@
-# TAP Render Contest
+# TAP RenderATL Contest
 
 A build contest from [Zephyr Cloud](https://zephyr-cloud.io): ship the best miniapp
 running inside [The AI Platform](https://theaiplatform.app) (TAP).

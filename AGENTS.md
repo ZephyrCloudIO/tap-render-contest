@@ -2,7 +2,7 @@
 
 Instructions for coding agents working in this repository.
 
-This repository hosts the **TAP Render Contest** from Zephyr Cloud. Contenders build a
+This repository hosts the **TAP RenderATL Contest** from Zephyr Cloud. Contenders build a
 miniapp for The AI Platform (TAP) and submit it as a pull request. If you are an agent
 helping a contender, the rules below are **hard constraints**, not suggestions. Violating
 them invalidates the submission.
