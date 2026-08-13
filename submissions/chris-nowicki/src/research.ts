@@ -112,27 +112,58 @@ async function chatCompletion(body: unknown): Promise<ChatCompletionResult | nul
   const key = getLocalKey();
   if (!key) return null;
   try {
-    const resp = await fetch(OPENAI_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${key}`,
-      },
-      body: payload,
-      signal: AbortSignal.timeout(15000),
-    });
-    if (!resp.ok) {
+    const resp = await keyedOpenAIRequest(key, payload);
+    if (resp.status < 200 || resp.status >= 300 || !resp.bodyText) {
       console.warn("[Dialed] Research API error:", resp.status);
       return null;
     }
     return {
-      data: (await resp.json()) as unknown,
+      data: JSON.parse(resp.bodyText) as unknown,
       source: "local",
     };
   } catch (err) {
     console.warn("[Dialed] Research fetch error:", err);
     return null;
   }
+}
+
+interface KeyedResponse {
+  status: number;
+  bodyText: string | null;
+}
+
+/**
+ * POST the OpenAI body with a user-supplied bearer key. Prefers the host HTTP
+ * transport (`sdk.http.request`), which is not subject to the webview's browser
+ * CORS path — a raw `fetch` to api.openai.com is blocked cross-origin. Only
+ * portable targets that lack host HTTP fall back to `fetch`. Throws on a
+ * transport failure so callers can distinguish "unreachable" from a bad key.
+ */
+async function keyedOpenAIRequest(key: string, payload: string): Promise<KeyedResponse> {
+  if (sdk?.hasHostHttpRequest === true && sdk?.http?.request) {
+    const resp = await sdk.http.request({
+      method: "POST",
+      url: OPENAI_URL,
+      headers: [
+        { name: "Content-Type", value: "application/json" },
+        { name: "Authorization", value: `Bearer ${key}` },
+      ],
+      body: payload,
+      timeoutMs: 15000,
+    });
+    return { status: resp.status, bodyText: resp.bodyText ?? null };
+  }
+
+  const resp = await fetch(OPENAI_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${key}`,
+    },
+    body: payload,
+    signal: AbortSignal.timeout(15000),
+  });
+  return { status: resp.status, bodyText: await resp.text() };
 }
 
 function firstChoiceContent(data: unknown): string | null {
@@ -294,22 +325,17 @@ export async function testApiKey(key: string): Promise<ApiKeyTestResult> {
   }
 
   try {
-    const response = await fetch(OPENAI_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${candidate}`,
-      },
-      body: JSON.stringify({
+    const response = await keyedOpenAIRequest(
+      candidate,
+      JSON.stringify({
         model: "gpt-4o-mini",
         messages: [{ role: "user", content: "Reply with OK." }],
         max_tokens: 2,
         temperature: 0,
       }),
-      signal: AbortSignal.timeout(15000),
-    });
+    );
 
-    if (response.ok) return { status: "valid" };
+    if (response.status >= 200 && response.status < 300) return { status: "valid" };
     if (response.status === 401 || response.status === 403) {
       return {
         status: "invalid",
