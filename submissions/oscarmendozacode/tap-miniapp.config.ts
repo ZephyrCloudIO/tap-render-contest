@@ -12,11 +12,11 @@ export default defineTapMiniapp({
     publisherId: "publisher_a802ba1c640945fba678bff7a05ce30f",
     organizationId: "organization_90cdec9944364e04adb7ee005a9e7b50",
     namespace: "oscarmendozacode",
-    slug: "oscarmendozacode",
+    slug: "snake",
   },
   presentation: {
-    name: "Oscarmendozacode",
-    description: "A capability-free desktop miniapp for The AI Platform.",
+    name: "Snake",
+    description: "A keyboard-driven Snake game that runs entirely inside the workspace panel.",
   },
   compatibility: { tapHost: '>=0.1.0' },
   targets: {
@@ -49,8 +49,8 @@ export default defineTapMiniapp({
       },
       lifecycleScope: 'mount',
       options: {
-        displayName: "Oscarmendozacode",
-        description: "A capability-free desktop miniapp for The AI Platform.",
+        displayName: "Snake",
+        description: "A keyboard-driven Snake game that runs entirely inside the workspace panel.",
         placement: 'workspace-left',
         scope: 'workspace',
         instancePolicy: 'per-workspace',

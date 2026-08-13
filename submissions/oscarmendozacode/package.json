@@ -16,9 +16,11 @@
     "build:miniapp": "tap-miniapp build",
     "build": "pnpm run build:miniapp",
     "publish": "tap-miniapp publish",
-    "test": "pnpm run test:tap",
-    "typecheck": "tsc --noEmit",
+    "test": "pnpm run test:unit",
+    "typecheck": "tsc --noEmit && pnpm run typecheck:unit",
+    "typecheck:unit": "tsc --project tsconfig.unit.json --noEmit",
     "typecheck:tap": "tsc --project tsconfig.tap-test.json --noEmit",
+    "test:unit": "rstest run --config rstest.config.ts",
     "test:tap": "rstest run --config rstest.tap.config.ts"
   },
   "dependencies": {
