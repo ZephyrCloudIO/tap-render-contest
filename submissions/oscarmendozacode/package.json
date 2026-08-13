@@ -1,0 +1,45 @@
+{
+  "name": "oscarmendozacode",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.33.1",
+  "tapMiniapp": {
+    "output": "dist"
+  },
+  "scripts": {
+    "dev": "tap-miniapp dev",
+    "build:target": "rslib build",
+    "build:miniapp": "tap-miniapp build",
+    "build": "pnpm run build:miniapp",
+    "publish": "tap-miniapp publish",
+    "test": "pnpm run test:unit",
+    "typecheck": "tsc --noEmit && pnpm run typecheck:unit",
+    "typecheck:unit": "tsc --project tsconfig.unit.json --noEmit",
+    "typecheck:tap": "tsc --project tsconfig.tap-test.json --noEmit",
+    "test:unit": "rstest run --config rstest.config.ts",
+    "test:tap": "rstest run --config rstest.tap.config.ts"
+  },
+  "dependencies": {
+    "@theaiplatform/miniapp-sdk": "0.7.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@module-federation/rsbuild-plugin": "2.8.1",
+    "@module-federation/runtime-tools": "2.8.1",
+    "@rsbuild/core": "2.1.9",
+    "@rsbuild/plugin-react": "2.1.0",
+    "@rslib/core": "0.23.2",
+    "@rstest/core": "0.11.5",
+    "@rstest/playwright": "0.11.5",
+    "@types/node": "25.9.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "playwright": "1.61.1",
+    "typescript": "6.0.3"
+  }
+}

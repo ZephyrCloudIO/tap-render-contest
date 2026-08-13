@@ -1,0 +1,52 @@
+{
+  "$schema": "https://the-ai-platform.dev/schemas/tap.test.schema.json",
+  "schemaVersion": 2,
+  "packageId": "tap_pkg_fc0a0488b8d74f14b4df71640b5e5829",
+  "configPath": "rstest.tap.config.ts",
+  "testMatch": [
+    "tests/e2e/**/*.tap.ts"
+  ],
+  "profiles": {
+    "oscarmendozacode-surface-desktop-e335904fb1e7e55748f03d67": {
+      "surface": "oscarmendozacode-surface",
+      "target": "desktop",
+      "mode": "surface",
+      "permissionScenario": "default",
+      "deniedActions": [],
+      "fixtureFiles": [
+        "tests/fixtures/default.seed.json"
+      ],
+      "httpRouteFiles": [
+        "tests/fixtures/default.http-routes.json"
+      ],
+      "requiredOrigins": [],
+      "requiredEffects": [],
+      "nativeServices": false,
+      "credentialSlots": [],
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "locale": "en-US",
+        "timezone": "UTC",
+        "theme": "light",
+        "reducedMotion": true,
+        "seed": 1,
+        "fixedNow": "2026-01-01T00:00:00Z"
+      },
+      "artifacts": {
+        "trace": "failure-only",
+        "screenshots": "always"
+      }
+    }
+  },
+  "matrix": [
+    {
+      "id": "oscarmendozacode-surface-desktop-e335904fb1e7e55748f03d67",
+      "profile": "oscarmendozacode-surface-desktop-e335904fb1e7e55748f03d67",
+      "capabilities": []
+    }
+  ],
+  "waivers": []
+}
