@@ -13,6 +13,7 @@ harness. Submit by opening a pull request into this repository.
 
 ## Table of contents
 
+- [Eligibility and deadline](#eligibility-and-deadline)
 - [How to enter](#how-to-enter)
 - [Submission rules](#submission-rules)
 - [What is a TAP miniapp?](#what-is-a-tap-miniapp)
@@ -31,6 +32,19 @@ harness. Submit by opening a pull request into this repository.
 
 ---
 
+## Eligibility and deadline
+
+| | |
+| --- | --- |
+| **Who can enter** | RenderATL attendees only. If you are not attending RenderATL, you are not eligible. |
+| **Deadline** | Submissions are accepted until **August 13th**. Anything opened or updated after that is not judged. |
+| **Check in with us in person** | You must present yourself at the **Builder Lounge** or the **Zephyr/TAP booth in the Expo hall**. A PR alone is not a complete entry. |
+
+Come find us in person — that is also the fastest way to get help, get unstuck, or have
+someone look at your miniapp before you submit.
+
+---
+
 ## How to enter
 
 1. **Fork this repository** to your own GitHub account.
@@ -40,8 +54,10 @@ harness. Submit by opening a pull request into this repository.
 4. **Open a pull request** from your fork back to `main` on this repository.
 5. Fill in the PR description: what the miniapp does, how to run it, and a short demo
    (screenshot, GIF, or video link).
+6. **Come see us at RenderATL** — the Builder Lounge or the Zephyr/TAP booth in the Expo
+   hall — before the August 13th deadline, so we can match your PR to you.
 
-That's it. The PR is your entry.
+The PR plus the in-person check-in is your entry.
 
 ## Submission rules
 
@@ -49,6 +65,8 @@ These are hard requirements. A PR that breaks any of them is not a valid entry.
 
 | Rule | Detail |
 | --- | --- |
+| **RenderATL attendees only** | See [Eligibility and deadline](#eligibility-and-deadline). Non-attendees are not eligible. |
+| **In by August 13th** | The PR must be open by the deadline, and you must have checked in at the Builder Lounge or the Zephyr/TAP booth in the Expo hall. |
 | **One submission per person** | If you open more than one PR, only the most recently updated one is judged. |
 | **One folder, named after you** | Your work lives at `submissions/<your-github-username>/`. The folder name must match your GitHub handle exactly, lowercase. |
 | **Touch nothing else** | Your PR must not add, modify, delete, or rename any file outside `submissions/<your-github-username>/`. That includes this `README.md`, [`AGENTS.md`](./AGENTS.md), CI config, and other contenders' folders. |
