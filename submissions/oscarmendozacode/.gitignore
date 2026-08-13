@@ -1,0 +1,6 @@
+.tap-build
+.tap-package
+.turbo
+dist
+node_modules
+*.tsbuildinfo
