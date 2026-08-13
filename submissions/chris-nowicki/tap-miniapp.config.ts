@@ -63,9 +63,8 @@ export default defineTapMiniapp({
           "credentials.use",
         ],
         effects: [
-          { kind: "host-http", resources: ["https://api.openai.com"] },
-          { kind: "host-api", resources: ["tap.credentials:read"] },
-          { kind: "credentials", resources: ["tap.credentials:use"] },
+          { kind: "external-network", resources: ["https://api.openai.com"] },
+          { kind: "credentials", resources: ["http"] },
         ],
       },
       targets: {
