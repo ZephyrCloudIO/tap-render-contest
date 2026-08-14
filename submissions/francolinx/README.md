@@ -82,3 +82,37 @@ pnpm build
 
 ## Contest
 Built for the [TAP RenderATL Hackathon](https://render.theaiplatform.app) by **francolinx**.
+
+## Run in TAP
+
+1. Run the build:
+
+   ```bash
+   pnpm install
+   pnpm build
+   ```
+
+2. Open The AI Platform Desktop and an active workspace.
+3. Go to **User Settings → Miniapps → Custom**.
+4. Choose **Local directory**.
+5. Select the generated `dist/` directory.
+6. Discover and install Model Court.
+7. Grant the declared permissions.
+8. Open Model Court from the workspace rail.
+
+Model inference requires access to a compatible model/provider through TAP.
+
+## Validation
+
+```bash
+pnpm typecheck
+pnpm build
+pnpm exec tap-miniapp check
+pnpm exec tap-miniapp-test doctor
+```
+
+## Demo
+
+Watch the Model Court demo:
+
+https://youtu.be/QHsd8sH7-mQ
