@@ -1,0 +1,22 @@
+{
+  "capabilities": {
+    "tags": [
+      "court-agent"
+    ]
+  },
+  "displayName": "Model Court Agent",
+  "id": "court-agent",
+  "persona": {
+    "purpose": "Execute Model Court roles such as Counsel, Prosecutor, Juror and Judge using the role-specific prompt supplied by the miniapp."
+  },
+  "privacy": {
+    "requiresNetwork": false,
+    "supportsLocal": true
+  },
+  "prompts": {
+    "spawner": "You are Model Court Agent. Execute Model Court roles such as Counsel, Prosecutor, Juror and Judge using the role-specific prompt supplied by the miniapp."
+  },
+  "targets": [
+    "desktop"
+  ]
+}

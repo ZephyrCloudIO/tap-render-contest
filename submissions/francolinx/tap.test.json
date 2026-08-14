@@ -1,0 +1,108 @@
+{
+  "$schema": "https://the-ai-platform.dev/schemas/tap.test.schema.json",
+  "schemaVersion": 2,
+  "packageId": "tap_pkg_61164116f00d4ebc9ff9ed0ae5f536a4",
+  "configPath": "rstest.tap.config.ts",
+  "testMatch": [
+    "tests/e2e/**/*.tap.ts"
+  ],
+  "profiles": {
+    "model-court-surface-desktop-fd049645d4f29e497e511d48": {
+      "surface": "model-court-surface",
+      "target": "desktop",
+      "mode": "surface",
+      "permissionScenario": "default",
+      "deniedActions": [],
+      "fixtureFiles": [
+        "tests/fixtures/default.seed.json"
+      ],
+      "httpRouteFiles": [
+        "tests/fixtures/default.http-routes.json"
+      ],
+      "requiredOrigins": [],
+      "requiredEffects": [],
+      "nativeServices": false,
+      "credentialSlots": [],
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "locale": "en-US",
+        "timezone": "UTC",
+        "theme": "light",
+        "reducedMotion": true,
+        "seed": 1,
+        "fixedNow": "2026-01-01T00:00:00Z"
+      },
+      "artifacts": {
+        "trace": "failure-only",
+        "screenshots": "always"
+      }
+    },
+    "model-court-surface-desktop-denied-chat": {
+      "surface": "model-court-surface",
+      "target": "desktop",
+      "mode": "surface",
+      "permissionScenario": "deny:chat.compose",
+      "deniedActions": ["chat.compose"],
+      "fixtureFiles": ["tests/fixtures/default.seed.json"],
+      "httpRouteFiles": ["tests/fixtures/default.http-routes.json"],
+      "requiredOrigins": [],
+      "requiredEffects": [],
+      "nativeServices": false,
+      "credentialSlots": [],
+      "environment": {
+        "viewport": { "width": 1280, "height": 720 },
+        "locale": "en-US", "timezone": "UTC", "theme": "light", "reducedMotion": true,
+        "seed": 1, "fixedNow": "2026-01-01T00:00:00Z"
+      },
+      "artifacts": { "trace": "failure-only", "screenshots": "always" }
+    },
+    "model-court-surface-desktop-denied-specialists": {
+      "surface": "model-court-surface",
+      "target": "desktop",
+      "mode": "surface",
+      "permissionScenario": "deny:specialists.invoke",
+      "deniedActions": ["specialists.invoke"],
+      "fixtureFiles": ["tests/fixtures/default.seed.json"],
+      "httpRouteFiles": ["tests/fixtures/default.http-routes.json"],
+      "requiredOrigins": [],
+      "requiredEffects": [],
+      "nativeServices": false,
+      "credentialSlots": [],
+      "environment": {
+        "viewport": { "width": 1280, "height": 720 },
+        "locale": "en-US", "timezone": "UTC", "theme": "light", "reducedMotion": true,
+        "seed": 1, "fixedNow": "2026-01-01T00:00:00Z"
+      },
+      "artifacts": { "trace": "failure-only", "screenshots": "always" }
+    }
+  },
+  "matrix": [
+    {
+      "id": "model-court-surface-desktop-fd049645d4f29e497e511d48",
+      "profile": "model-court-surface-desktop-fd049645d4f29e497e511d48",
+      "capabilities": [
+        "action:channels.list",
+        "action:chat.compose",
+        "action:specialists.invoke"
+      ]
+    },
+    {
+      "id": "model-court-surface-desktop-denied-chat",
+      "profile": "model-court-surface-desktop-denied-chat",
+      "capabilities": [
+        "action:chat.compose"
+      ]
+    },
+    {
+      "id": "model-court-surface-desktop-denied-specialists",
+      "profile": "model-court-surface-desktop-denied-specialists",
+      "capabilities": [
+        "action:specialists.invoke"
+      ]
+    }
+  ],
+  "waivers": []
+}
