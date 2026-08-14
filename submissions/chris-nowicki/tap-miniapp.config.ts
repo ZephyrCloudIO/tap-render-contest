@@ -56,59 +56,11 @@ export default defineTapMiniapp({
         instancePolicy: "per-mount",
         persistence: "retained",
       },
-      authorization: {
-        onDemand: [
-          "network.request",
-          "credentials.read",
-          "credentials.use",
-        ],
-        effects: [
-          { kind: "external-network", resources: ["https://api.openai.com"] },
-          { kind: "credentials", resources: ["http"] },
-        ],
-      },
+      // Dialed runs fully client-side (local storage only) and needs no host
+      // capabilities. Live LLM bean research is not wired up in this build.
       targets: {
         desktop: { expose: surfaceExpose, runtime: "webview" },
         mobile: { expose: surfaceExpose, runtime: "webview" },
-      },
-    },
-    {
-      kind: "permission.catalog",
-      id: "dialed-permissions",
-      apiVersion: 1,
-      options: {
-        actions: [
-          {
-            id: "network.request",
-            resource: "network",
-            scopes: ["user"],
-            directActors: ["human"],
-            delegatedActors: [],
-            autonomyCeiling: "do",
-            consent: "reusable",
-            risk: "consequential",
-          },
-          {
-            id: "credentials.read",
-            resource: "tap.credentials:read",
-            scopes: ["user"],
-            directActors: ["human"],
-            delegatedActors: [],
-            autonomyCeiling: "do",
-            consent: "reusable",
-            risk: "read",
-          },
-          {
-            id: "credentials.use",
-            resource: "tap.credentials:use",
-            scopes: ["user"],
-            directActors: ["human"],
-            delegatedActors: [],
-            autonomyCeiling: "do",
-            consent: "reusable",
-            risk: "consequential",
-          },
-        ],
       },
     },
   ],

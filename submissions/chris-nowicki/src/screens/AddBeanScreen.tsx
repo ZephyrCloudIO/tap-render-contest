@@ -33,7 +33,7 @@ export function AddBeanScreen() {
 
       <div className="form-intro">
         <p className="screen-eyebrow">Start with the bag</p>
-        <p>We’ll research the coffee, then build a smart first recipe for your setup.</p>
+        <p>We’ll build a smart first recipe for your setup from the roast level.</p>
       </div>
 
       <form className="bean-form" onSubmit={handleAddNew}>
@@ -79,7 +79,7 @@ export function AddBeanScreen() {
           </div>
         </label>
         <button className="cta-btn" type="submit">
-          Research this bean →
+          Build my recipe →
         </button>
       </form>
     </div>
