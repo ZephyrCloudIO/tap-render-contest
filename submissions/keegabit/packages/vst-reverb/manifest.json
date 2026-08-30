@@ -1,0 +1,60 @@
+{
+  "manifestVersion": 2,
+  "id": "audio.gridline.reverb",
+  "slug": "reverb",
+  "name": "Gridline Reverb",
+  "vendor": "Gridline Audio",
+  "description": "A spatial Mid/Side algorithmic reverb.",
+  "kind": "effect",
+  "formats": ["wam2", "vst3"],
+  "editor": { "width": 792, "height": 244 },
+  "preview": "preview.png",
+  "audio": {
+    "inputs": 1,
+    "outputs": 1,
+    "channels": "explicit-stereo",
+    "latencySamples": 0,
+    "tailSeconds": 20
+  },
+  "state": {
+    "schemaVersion": 1,
+    "format": "gridline-plugin-state",
+    "presetPolicy": "parameters-only"
+  },
+  "parameterSource": "web/src/parameters.ts",
+  "parameterIds": [
+    "mode",
+    "high_cut",
+    "low_cut",
+    "predelay_ms",
+    "tempo_sync",
+    "room_size",
+    "diffusion",
+    "mod_depth",
+    "mod_rate",
+    "bass_multiplier",
+    "bass_crossover",
+    "decay_s",
+    "high_damping",
+    "dry_level",
+    "early_level",
+    "wet_level",
+    "stereo_separation",
+    "tempo_bpm"
+  ],
+  "parameterTypes": {
+    "default": "continuous",
+    "overrides": { "mode": "boolean", "tempo_sync": "boolean" }
+  },
+  "native": {
+    "bundleId": "audio.gridline.reverb",
+    "manufacturerCode": "Grid",
+    "pluginCode": "Grvb"
+  },
+  "presets": {
+    "factory": "web/src/presets.ts",
+    "userState": "state.parameters",
+    "user": true,
+    "selector": "@tap-daw/vst-ui-kit/PluginPresetSelector"
+  }
+}

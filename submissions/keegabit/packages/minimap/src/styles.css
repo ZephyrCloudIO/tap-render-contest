@@ -1,0 +1,43 @@
+.gridline-pip {
+  position: absolute;
+  z-index: 8;
+  right: 12px;
+  width: min(286px, calc(100% - 24px));
+  height: 92px;
+  border: 1px solid rgba(142, 166, 177, 0.42);
+  border-radius: 7px;
+  overflow: hidden;
+  opacity: 0.92;
+  background: rgba(4, 10, 14, 0.78);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.26);
+  touch-action: none;
+}
+
+.gridline-pip:hover,
+.gridline-pip:has(.gridline-pip__viewport:active) {
+  opacity: 1;
+}
+
+.gridline-pip canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gridline-pip__viewport {
+  position: absolute;
+  min-width: 2px;
+  min-height: 2px;
+  border: 1px solid rgba(244, 251, 255, 0.92);
+  border-radius: 2px;
+  background: rgba(244, 251, 255, 0.08);
+  cursor: move;
+  box-sizing: border-box;
+}
+
+.gridline-pip.is-fit .gridline-pip__viewport {
+  border-color: #78dbca;
+  background: rgb(73 208 184 / 8%);
+}

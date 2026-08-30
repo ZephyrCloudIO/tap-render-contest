@@ -1,0 +1,96 @@
+{
+  "$schema": "https://the-ai-platform.dev/schemas/tap.test.schema.json",
+  "schemaVersion": 2,
+  "packageId": "gridline-daw",
+  "configPath": "rstest.tap.config.ts",
+  "testMatch": [
+    "tests/e2e/**"
+  ],
+  "profiles": {
+    "v1-profile-001": {
+      "surface": "gridline-daw",
+      "target": "desktop",
+      "mode": "surface",
+      "permissionScenario": "default",
+      "deniedActions": [],
+      "fixtureFiles": [],
+      "httpRouteFiles": [],
+      "requiredOrigins": [],
+      "requiredEffects": [
+        "effect:storage:gridline-projects"
+      ],
+      "nativeServices": false,
+      "credentialSlots": [],
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "locale": "en-US",
+        "timezone": "UTC",
+        "theme": "light",
+        "reducedMotion": true,
+        "seed": 1,
+        "fixedNow": "2026-01-01T00:00:00Z"
+      },
+      "artifacts": {
+        "trace": "failure-only",
+        "screenshots": "always"
+      }
+    },
+    "v1-profile-002": {
+      "surface": "gridline-daw",
+      "target": "desktop",
+      "mode": "surface",
+      "permissionScenario": "deny:storage.write",
+      "deniedActions": [
+        "storage.write"
+      ],
+      "fixtureFiles": [],
+      "httpRouteFiles": [],
+      "requiredOrigins": [],
+      "requiredEffects": [
+        "effect:storage:gridline-projects"
+      ],
+      "nativeServices": false,
+      "credentialSlots": [],
+      "environment": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "locale": "en-US",
+        "timezone": "UTC",
+        "theme": "light",
+        "reducedMotion": true,
+        "seed": 1,
+        "fixedNow": "2026-01-01T00:00:00Z"
+      },
+      "artifacts": {
+        "trace": "failure-only",
+        "screenshots": "failure-only"
+      }
+    }
+  },
+  "matrix": [
+    {
+      "id": "v1-matrix-001",
+      "profile": "v1-profile-001",
+      "capabilities": [
+        "action:channels.read",
+        "action:gridline.view",
+        "effect:storage:gridline-projects"
+      ]
+    },
+    {
+      "id": "v1-matrix-002",
+      "profile": "v1-profile-002",
+      "capabilities": [
+        "action:channels.read",
+        "action:gridline.view",
+        "effect:storage:gridline-projects"
+      ]
+    }
+  ],
+  "waivers": []
+}

@@ -1,0 +1,76 @@
+diff --git a/src/addFunctionModule.js b/src/addFunctionModule.js
+index d8c8ac3..1dcbeb1 100644
+--- a/src/addFunctionModule.js
++++ b/src/addFunctionModule.js
+@@ -7,6 +7,19 @@
+  * @returns {Promise<void>}
+  */
+ const addFunctionModule = (audioWorklet, processorFunction, ...injection) => {
++    const runtime = globalThis.__gridlineWamRuntime;
++    if (runtime?.moduleUrl) {
++        let loading = runtime.moduleLoads.get(audioWorklet);
++        if (!loading) {
++            loading = audioWorklet.addModule(runtime.moduleUrl).catch((error) => {
++                runtime.moduleLoads.delete(audioWorklet);
++                throw error;
++            });
++            runtime.moduleLoads.set(audioWorklet, loading);
++        }
++        return loading;
++    }
++
+     const text = `(${processorFunction.toString()})(${injection.map((s) => JSON.stringify(s)).join(', ')});`
+     const url = URL.createObjectURL(new Blob([text], { type: 'text/javascript' }));
+     return audioWorklet.addModule(url);
+diff --git a/src/initializeWamHost.js b/src/initializeWamHost.js
+index 30e3c0e..60c961e 100644
+--- a/src/initializeWamHost.js
++++ b/src/initializeWamHost.js
+@@ -10,6 +10,12 @@ import initializeWamGroup from './WamGroup.js';
+  * @returns {Promise<[string, string]>} [hostGroupId, hostGroupKey]
+  */
+ const initializeWamHost = async (audioContext, hostGroupId = `wam-host-${performance.now().toString()}`, hostGroupKey = performance.now().toString()) => {
++    const runtime = globalThis.__gridlineWamRuntime;
++    if (runtime?.moduleUrl) {
++        await addFunctionModule(audioContext.audioWorklet, initializeWamEnv, apiVersion);
++        return [runtime.groupId, runtime.groupKey];
++    }
++
+     await addFunctionModule(audioContext.audioWorklet, initializeWamEnv, apiVersion);
+     await addFunctionModule(audioContext.audioWorklet, initializeWamGroup, hostGroupId, hostGroupKey);
+     return [hostGroupId, hostGroupKey];
+diff --git a/dist/index.js b/dist/index.js
+index 7a70c32..2943dc9 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -790,5 +790,18 @@
+ // src/addFunctionModule.js
+ var addFunctionModule = (audioWorklet, processorFunction, ...injection) => {
++  const runtime = globalThis.__gridlineWamRuntime;
++  if (runtime?.moduleUrl) {
++    let loading = runtime.moduleLoads.get(audioWorklet);
++    if (!loading) {
++      loading = audioWorklet.addModule(runtime.moduleUrl).catch((error) => {
++        runtime.moduleLoads.delete(audioWorklet);
++        throw error;
++      });
++      runtime.moduleLoads.set(audioWorklet, loading);
++    }
++    return loading;
++  }
++
+   const text = `(${processorFunction.toString()})(${injection.map((s) => JSON.stringify(s)).join(", ")});`;
+   const url = URL.createObjectURL(new Blob([text], { type: "text/javascript" }));
+   return audioWorklet.addModule(url);
+@@ -1735,5 +1748,11 @@
+ // src/initializeWamHost.js
+ var initializeWamHost = async (audioContext, hostGroupId = `wam-host-${performance.now().toString()}`, hostGroupKey = performance.now().toString()) => {
++  const runtime = globalThis.__gridlineWamRuntime;
++  if (runtime?.moduleUrl) {
++    await addFunctionModule_default(audioContext.audioWorklet, WamEnv_default, apiVersion_default);
++    return [runtime.groupId, runtime.groupKey];
++  }
++
+   await addFunctionModule_default(audioContext.audioWorklet, WamEnv_default, apiVersion_default);
+   await addFunctionModule_default(audioContext.audioWorklet, WamGroup_default, hostGroupId, hostGroupKey);
+   return [hostGroupId, hostGroupKey];

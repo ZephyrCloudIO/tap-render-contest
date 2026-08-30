@@ -1,0 +1,12 @@
+{
+  "name": "@tap-daw/midi-layout-preview",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}

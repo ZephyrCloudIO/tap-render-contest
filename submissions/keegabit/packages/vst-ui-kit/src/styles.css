@@ -1,0 +1,392 @@
+:root {
+  --vst-ui-accent: #57bdd1;
+  --vst-ui-text: #d7e2e3;
+  --vst-ui-muted: #7d8b8c;
+}
+
+.vst-preset-selector {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 18px;
+  width: 150px;
+  gap: 2px;
+  color: var(--vst-ui-muted);
+  font:
+    700 7px / 1 Inter,
+    sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.vst-preset-selector > span {
+  grid-column: 1 / -1;
+}
+.vst-preset-selector button,
+.vst-preset-selector select {
+  box-sizing: border-box;
+  height: 22px;
+  border: 1px solid #0d1010;
+  color: var(--vst-ui-text);
+  background: #181b1c;
+}
+.vst-preset-selector button {
+  padding: 0;
+  font-size: 8px;
+  cursor: pointer;
+}
+.vst-preset-selector button:hover,
+.vst-preset-selector button:focus-visible,
+.vst-preset-selector select:focus-visible {
+  border-color: var(--vst-ui-accent);
+  outline: 0;
+}
+.vst-preset-selector select {
+  grid-column: 2;
+  min-width: 0;
+  padding: 0 4px;
+  font:
+    700 9px / 1 ui-monospace,
+    monospace;
+  text-overflow: ellipsis;
+}
+
+.ui-knob {
+  display: grid;
+  min-width: 44px;
+  justify-items: center;
+  gap: 3px;
+  color: var(--vst-ui-muted);
+  font:
+    650 8px / 1 Inter,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ui-knob__value {
+  min-height: 9px;
+  color: var(--vst-ui-text);
+  font:
+    600 8px / 1 ui-monospace,
+    monospace;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ui-knob__dial {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #46575c;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, #45535a 0 8%, #242f34 12% 54%, #101518 58% 100%);
+  box-shadow:
+    inset 0 0 0 4px rgb(0 0 0 / 26%),
+    0 3px 8px rgb(0 0 0 / 40%);
+}
+.ui-knob--small .ui-knob__dial {
+  width: 30px;
+  height: 30px;
+}
+.ui-knob__indicator {
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 4px;
+  width: 2px;
+  height: 11px;
+  border-radius: 2px;
+  background: #efffff;
+  box-shadow: 0 0 5px var(--vst-ui-accent);
+  transform: rotate(var(--knob-angle));
+  transform-origin: 1px calc(50% + 9px);
+}
+.ui-knob--small .ui-knob__indicator {
+  top: 3px;
+  height: 9px;
+  transform-origin: 1px calc(50% + 7px);
+}
+.ui-knob__dial input {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ns-resize;
+  opacity: 0;
+}
+.ui-knob__dial:has(input:focus-visible) {
+  outline: 2px solid var(--vst-ui-accent);
+  outline-offset: 2px;
+}
+.ui-knob__label {
+  white-space: nowrap;
+}
+.ui-control-info {
+  display: none;
+}
+.ui-knob__modulation {
+  position: absolute;
+  z-index: 1;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  overflow: visible;
+  pointer-events: none;
+}
+.ui-knob__modulation path {
+  fill: none;
+  stroke: #43bfff;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.ui-knob__modulation-source {
+  position: absolute;
+  z-index: 4;
+  top: -7px;
+  left: -7px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #43bfff;
+  border-radius: 50%;
+  background: #132934;
+  cursor: ns-resize;
+}
+.ui-knob__modulation-popup {
+  position: absolute;
+  z-index: 6;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  padding: 4px 7px;
+  color: #efffff;
+  background: #01070b;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.vst-fader {
+  display: grid;
+  min-width: 27px;
+  height: 96px;
+  grid-template-rows: 11px 1fr 11px;
+  justify-items: center;
+  color: var(--vst-ui-muted);
+  font:
+    700 7px / 1 Inter,
+    sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.vst-fader__label {
+  max-width: 44px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vst-fader__rail {
+  position: relative;
+  width: 18px;
+  height: 68px;
+}
+.vst-fader__rail::before {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 8px;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, #627177 0 1px, transparent 1px 6px), #12191d;
+  box-shadow: inset 0 0 2px #000;
+  content: "";
+}
+.vst-fader input {
+  position: absolute;
+  inset: 0;
+  width: 68px;
+  height: 18px;
+  margin: 25px 0 0 -25px;
+  accent-color: var(--vst-ui-accent);
+  cursor: ns-resize;
+  transform: rotate(-90deg);
+}
+.vst-fader output {
+  color: var(--vst-ui-text);
+  font:
+    600 7px / 1 ui-monospace,
+    monospace;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.vst-selector {
+  display: grid;
+  min-width: 48px;
+  gap: 4px;
+  color: var(--vst-ui-muted);
+  font:
+    700 7px / 1 Inter,
+    sans-serif;
+  letter-spacing: 0.07em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.vst-selector select {
+  width: 100%;
+  height: 20px;
+  border: 1px solid #3e4a4e;
+  border-radius: 2px;
+  color: var(--vst-ui-text);
+  background: #11171a;
+  font:
+    650 8px / 1 ui-monospace,
+    monospace;
+}
+.vst-drag-value {
+  display: grid;
+  min-width: 34px;
+  justify-items: center;
+  gap: 4px;
+  color: var(--vst-ui-muted);
+  font:
+    700 7px / 1 Inter,
+    sans-serif;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.vst-drag-value__plate {
+  position: relative;
+  display: flex;
+  width: 34px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 1px solid #3e4a4e;
+  border-radius: 2px;
+  color: var(--vst-ui-text);
+  background: linear-gradient(#192125, #101518);
+  box-shadow: inset 0 1px rgb(255 255 255 / 5%);
+  font:
+    700 8px / 1 ui-monospace,
+    monospace;
+}
+.vst-drag-value__plate i {
+  color: #728086;
+  font-size: 8px;
+  font-style: normal;
+}
+.vst-drag-value__plate button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ns-resize;
+  opacity: 0;
+}
+.vst-drag-value__plate:has(button:focus-visible) {
+  outline: 1px solid var(--vst-ui-accent);
+  outline-offset: 2px;
+}
+.vst-drag-value__input {
+  width: 100%;
+  height: 100%;
+  padding: 0 2px;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: center;
+}
+.vst-drag-value__plate:has(input:focus) {
+  outline: 1px solid var(--vst-ui-accent);
+  outline-offset: 2px;
+}
+.vst-vertical-selector {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--vst-ui-muted);
+  font:
+    700 8px / 1 Inter,
+    sans-serif;
+  text-transform: uppercase;
+}
+.vst-vertical-selector__track {
+  position: relative;
+  width: 22px;
+  height: 98px;
+  border: 1px solid #06090a;
+  border-radius: 11px;
+  background: linear-gradient(90deg, #111719, #232a2c 48%, #0c1011);
+  box-shadow:
+    inset 1px 0 rgb(255 255 255 / 7%),
+    0 1px 2px #000;
+}
+.vst-vertical-selector__track i {
+  position: absolute;
+  top: calc(3px + var(--vst-selector-position) * 76px);
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #616a6c;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d7dcda, #626b6c 32%, #1c2223 72%);
+  box-shadow: 0 1px 3px #000;
+}
+.vst-vertical-selector__track button {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: ns-resize;
+}
+.vst-vertical-selector__track:has(button:focus-visible) {
+  outline: 1px solid var(--vst-ui-accent);
+  outline-offset: 2px;
+}
+.vst-vertical-selector__options {
+  display: flex;
+  height: 82px;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.vst-vertical-selector__options span {
+  color: #aab2b2;
+}
+.vst-vertical-selector__options span.is-selected {
+  color: var(--vst-ui-text);
+}
+.vst-toggle {
+  display: grid;
+  min-width: 34px;
+  justify-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  color: var(--vst-ui-muted);
+  background: transparent;
+  font:
+    700 7px / 1 Inter,
+    sans-serif;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.vst-toggle i {
+  width: 23px;
+  height: 23px;
+  border: 1px solid #4d4c3a;
+  border-radius: 2px;
+  background: linear-gradient(#35331f, #18170f);
+  box-shadow:
+    inset 0 0 4px #050504,
+    0 1px 2px #000;
+}
+.vst-toggle.is-on i {
+  border-color: #e0ae35;
+  background: linear-gradient(135deg, #fff7b2, #f6c63a 55%, #8c5a00);
+  box-shadow:
+    0 0 8px rgb(255 188 42 / 62%),
+    inset 0 0 5px #fff8b0;
+}

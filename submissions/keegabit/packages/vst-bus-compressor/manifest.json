@@ -1,0 +1,45 @@
+{
+  "manifestVersion": 2,
+  "id": "audio.gridline.bus-compressor",
+  "slug": "bus-compressor",
+  "name": "Bus Compressor",
+  "vendor": "Gridline Audio",
+  "description": "A variable-knee compressor with expansion, TCR, external sidechain detection, and peak limiting.",
+  "kind": "effect",
+  "formats": ["wam2", "vst3"],
+  "editor": { "width": 720, "height": 340 },
+  "preview": "preview.svg",
+  "audio": {
+    "inputs": 2,
+    "outputs": 1,
+    "channels": "explicit-stereo",
+    "latencySamples": 0,
+    "tailSeconds": 0
+  },
+  "state": {
+    "schemaVersion": 2,
+    "format": "gridline-plugin-state",
+    "presetPolicy": "parameters-only"
+  },
+  "parameterSource": "web/src/parameters.ts",
+  "parameterIds": [
+    "threshold",
+    "ratio",
+    "makeup",
+    "sidechain",
+    "attack",
+    "release",
+    "type",
+    "report_latency"
+  ],
+  "parameterTypes": {
+    "default": "continuous",
+    "overrides": { "sidechain": "enum", "type": "enum", "report_latency": "boolean" }
+  },
+  "presets": {
+    "factory": "web/src/presets.ts",
+    "userState": "state.parameters",
+    "user": true,
+    "selector": "@tap-daw/vst-ui-kit/PluginPresetSelector"
+  }
+}

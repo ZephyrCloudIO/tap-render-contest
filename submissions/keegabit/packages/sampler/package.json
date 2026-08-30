@@ -1,0 +1,21 @@
+{
+  "name": "@tap-daw/sampler",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./settings": "./src/types.ts",
+    "./processing": "./src/processing.ts",
+    "./processing-worker": "./src/processingWorker.ts",
+    "./render-playlist": "./src/renderPlaylistPlayer.ts",
+    "./render-thread": "./src/renderSamplePlayer.ts"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "typescript": "7.0.2"
+  }
+}

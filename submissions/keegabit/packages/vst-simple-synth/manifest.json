@@ -1,0 +1,48 @@
+{
+  "manifestVersion": 2,
+  "id": "audio.gridline.simple-synth",
+  "slug": "simple-synth",
+  "name": "Gridline Simple Synth",
+  "vendor": "Gridline Audio",
+  "description": "A fast, compact polyphonic subtractive instrument.",
+  "kind": "instrument",
+  "formats": ["wam2", "vst3"],
+  "editor": { "width": 520, "height": 250 },
+  "preview": "preview.svg",
+  "audio": {
+    "inputs": 0,
+    "outputs": 1,
+    "channels": "explicit-stereo",
+    "latencySamples": 0,
+    "tailSeconds": 5
+  },
+  "state": {
+    "schemaVersion": 1,
+    "format": "gridline-plugin-state",
+    "presetPolicy": "parameters-only"
+  },
+  "parameterSource": "web/src/parameters.ts",
+  "parameterIds": [
+    "waveform",
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "portamento_time",
+    "cutoff",
+    "resonance",
+    "gain"
+  ],
+  "parameterTypes": { "default": "continuous", "overrides": { "waveform": "enum" } },
+  "native": {
+    "bundleId": "audio.gridline.simplesynth",
+    "manufacturerCode": "GrLn",
+    "pluginCode": "GlSy"
+  },
+  "presets": {
+    "factory": "web/src/presets.ts",
+    "userState": "state.parameters",
+    "user": true,
+    "selector": "@tap-daw/vst-ui-kit/PluginPresetSelector"
+  }
+}

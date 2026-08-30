@@ -1,0 +1,166 @@
+.bus-compressor {
+  box-sizing: border-box;
+  width: 720px;
+  height: 340px;
+  overflow: hidden;
+  color: #dbe6e8;
+  border: 1px solid #11181b;
+  background: radial-gradient(circle at 18% 0%, #34434a 0, #20292e 42%, #11171a 100%);
+  font-family: Inter, system-ui, sans-serif;
+}
+.bus-compressor * {
+  box-sizing: border-box;
+}
+.bus-compressor header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+  padding: 10px 20px;
+  border-bottom: 1px solid #101619;
+  box-shadow: 0 1px #ffffff0b;
+}
+.bus-compressor header div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bus-compressor__kicker,
+.bus-compressor__status {
+  color: #809197;
+  font-size: 9px;
+  font-style: normal;
+  letter-spacing: 0.18em;
+}
+.bus-compressor header strong {
+  color: #f1f5f5;
+  font-size: 21px;
+  letter-spacing: 0.02em;
+}
+.bus-compressor__body {
+  display: grid;
+  grid-template-columns: 420px 300px;
+  height: 282px;
+}
+.bus-compressor__controls {
+  display: grid;
+  grid-template-rows: 104px 88px auto;
+  gap: 8px;
+  padding: 18px 18px 12px;
+  border-right: 1px solid #101619;
+}
+.bus-compressor__knobs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  place-items: center;
+  gap: 7px;
+}
+.bus-compressor__controls .ui-knob__dial {
+  width: 46px;
+  height: 46px;
+}
+.bus-compressor__controls .ui-knob__indicator {
+  height: 14px;
+  transform-origin: 1px calc(50% + 12px);
+}
+.bus-compressor__controls .ui-knob__indicator {
+  background: #72d4ce;
+  box-shadow: 0 0 8px #72d4ce66;
+}
+.bus-compressor__switches {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 76px;
+  align-items: start;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid #2b373c;
+  background: #10171a88;
+}
+.bus-compressor__switches .vst-selector {
+  min-width: 0;
+}
+.bus-compressor__switches .vst-selector select {
+  height: 25px;
+}
+.bus-compressor__switches .vst-toggle {
+  width: 76px;
+}
+.bus-compressor__controls p {
+  margin: 0;
+  align-self: end;
+  color: #6f7f84;
+  font:
+    600 8px / 1.3 ui-monospace,
+    monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.bus-compressor__visuals {
+  padding: 12px 14px;
+  background: #0e1417aa;
+}
+.bus-compressor__graph-label,
+.bus-compressor__envelope > span,
+.bus-compressor__envelope > b {
+  display: flex;
+  justify-content: space-between;
+  color: #718187;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+.bus-compressor__graph-label b,
+.bus-compressor__envelope > b {
+  color: #ff9b67;
+  font-weight: 600;
+}
+.bus-compressor__transfer {
+  display: block;
+  width: 100%;
+  height: 170px;
+  margin-top: 2px;
+}
+.bus-compressor .grid {
+  fill: none;
+  stroke: #344249;
+  stroke-width: 1;
+}
+.bus-compressor .unity {
+  fill: none;
+  stroke: #5b6a70;
+  stroke-dasharray: 3 4;
+}
+.bus-compressor .threshold {
+  fill: none;
+  stroke: #ff9b67;
+  stroke-dasharray: 4 4;
+}
+.bus-compressor .curve,
+.bus-compressor .envelope {
+  fill: none;
+  stroke: #72d4ce;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px #72d4ce66);
+}
+.bus-compressor__envelope {
+  position: relative;
+  border-top: 1px solid #29353a;
+  padding-top: 5px;
+}
+.bus-compressor__envelope > span {
+  display: block;
+}
+.bus-compressor__envelope > b {
+  position: absolute;
+  top: 5px;
+  right: 0;
+}
+.bus-compressor__envelope svg {
+  display: block;
+  width: 100%;
+  height: 55px;
+}
+.bus-compressor-wam-gui {
+  display: block;
+  width: 720px;
+  height: 340px;
+}

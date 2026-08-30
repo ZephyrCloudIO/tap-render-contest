@@ -1,0 +1,474 @@
+.gridline-reverb-wam-gui {
+  width: 792px;
+  height: 244px;
+}
+
+.gridline-reverb {
+  --reverb-panel: #2d383d;
+  --reverb-edge: #11191d;
+  --reverb-label: #a9c0c3;
+  --reverb-accent: #e2a19b;
+  --ui-accent: var(--reverb-accent);
+  --ui-muted: var(--reverb-label);
+  display: grid;
+  grid-template-columns: 240px 89px 155px 153px 155px;
+  width: 792px;
+  height: 244px;
+  overflow: hidden;
+  border: 1px solid #10171a;
+  color: var(--reverb-label);
+  background: var(--reverb-panel);
+  box-shadow:
+    inset 0 1px rgb(255 255 255 / 8%),
+    0 16px 36px rgb(0 0 0 / 36%);
+  font-family: "Segoe UI", Inter, sans-serif;
+  user-select: none;
+}
+
+.gridline-reverb *,
+.gridline-reverb *::before,
+.gridline-reverb *::after {
+  box-sizing: border-box;
+}
+
+.gridline-reverb > div + div {
+  border-left: 1px solid #11191d;
+  box-shadow: inset 1px 0 rgb(255 255 255 / 5%);
+}
+
+.gridline-reverb-room {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 52% 35%, rgb(231 190 177 / 10%), transparent 42%),
+    linear-gradient(135deg, #625450, #4b4546);
+}
+
+.gridline-reverb-preset {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  --vst-ui-accent: var(--reverb-accent);
+  --vst-ui-muted: #d9c8c2;
+  --vst-ui-text: #f7eeea;
+}
+
+.gridline-reverb-room::after {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgb(255 255 255 / 1.2%) 4px);
+  content: "";
+  pointer-events: none;
+}
+
+.gridline-reverb-room svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px rgb(230 210 202 / 20%));
+}
+
+.gridline-reverb-room__rings,
+.gridline-reverb-room__rays,
+.gridline-reverb-room__floor {
+  fill: none;
+  stroke: url(#roomGlow);
+  stroke-width: 1.5;
+  opacity: calc(0.58 + var(--room-diffusion) * 0.4);
+  vector-effect: non-scaling-stroke;
+}
+
+.gridline-reverb-room__rings {
+  transform: translateY(calc((var(--room-size) - 0.5) * -8px))
+    scale(calc(0.84 + var(--room-size) * 0.28));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gridline-reverb-room__rays {
+  opacity: calc(0.4 + var(--room-decay) * 0.55);
+}
+
+.gridline-reverb-room__floor {
+  stroke-width: 1;
+  opacity: 0.38;
+}
+
+.gridline-reverb-room__caption {
+  position: absolute;
+  right: 11px;
+  bottom: 9px;
+  left: 11px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  color: rgb(225 236 233 / 58%);
+  font-size: 7px;
+  letter-spacing: 0.18em;
+}
+
+.gridline-reverb-room__caption strong {
+  color: rgb(255 221 207 / 72%);
+  font-size: 8px;
+}
+
+.gridline-reverb-mode {
+  display: grid;
+  grid-template-rows: 76px 82px 82px;
+  place-items: center;
+  padding: 0 9px;
+}
+
+.gridline-reverb-mode > button {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border: 0;
+  color: #7f9397;
+  background: transparent;
+  font:
+    italic 12px / 1.25 Georgia,
+    serif;
+  cursor: pointer;
+}
+
+.gridline-reverb-mode__switch {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 19px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #151d20, #232d31);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 24%);
+}
+
+.gridline-reverb-mode__switch::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #8d9ea2;
+  box-shadow: 0 1px 2px #000;
+  content: "";
+  transition:
+    transform 140ms ease,
+    background 140ms ease;
+}
+
+.gridline-reverb-mode > button.is-side .gridline-reverb-mode__switch::after {
+  background: var(--reverb-accent);
+  transform: translateY(21px);
+}
+
+.gridline-reverb-mode__label {
+  position: absolute;
+  left: 27px;
+}
+
+.gridline-reverb-mode__label--mid {
+  top: 8px;
+}
+.gridline-reverb-mode__label--side {
+  top: 31px;
+}
+.gridline-reverb-mode > button.is-mid .gridline-reverb-mode__label--mid,
+.gridline-reverb-mode > button.is-side .gridline-reverb-mode__label--side {
+  color: #d6e4e4;
+}
+
+.gridline-reverb-bank {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 3px 7px 0;
+}
+
+.gridline-reverb-bank--tail {
+  grid-template-rows: 82px 82px 1fr;
+}
+
+.gridline-reverb-brand {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 5px;
+  padding-bottom: 8px;
+  color: #1d282d;
+  text-shadow: 0 1px rgb(255 255 255 / 7%);
+}
+
+.gridline-reverb-brand__eyebrow {
+  padding-bottom: 3px;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.gridline-reverb-brand strong {
+  font:
+    italic 800 22px / 1 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+}
+
+.gridline-reverb .ui-knob {
+  display: grid;
+  min-width: 48px;
+  justify-items: center;
+  gap: 4px;
+  color: var(--ui-muted);
+  font:
+    650 8px / 1 Inter,
+    sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.gridline-reverb .ui-knob__value {
+  min-height: 10px;
+  color: #d9e8e9;
+  font:
+    600 8px / 1 ui-monospace,
+    monospace;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.gridline-reverb .ui-knob__dial {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #476069;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, #3f5058 0 8%, #243139 12% 54%, #10171c 58% 100%);
+  box-shadow:
+    inset 0 0 0 4px rgb(0 0 0 / 26%),
+    0 4px 10px rgb(0 0 0 / 34%);
+}
+
+.gridline-reverb .ui-knob__indicator {
+  position: absolute;
+  top: 5px;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 12px;
+  border-radius: 2px;
+  background: #d9ffff;
+  box-shadow: 0 0 6px var(--ui-accent);
+  transform: rotate(var(--knob-angle));
+  transform-origin: 1px calc(50% + 11px);
+}
+
+.gridline-reverb .ui-knob__dial input {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ns-resize;
+  opacity: 0;
+  touch-action: none;
+}
+
+.gridline-reverb .ui-knob__dial:has(input:focus-visible) {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 3px;
+}
+
+.gridline-reverb .ui-knob__label {
+  white-space: nowrap;
+}
+
+.gridline-reverb-fader__label {
+  color: var(--reverb-label);
+  font:
+    12px / 1 Georgia,
+    serif;
+}
+
+.gridline-reverb-fader output {
+  position: absolute;
+  z-index: 5;
+  top: 3px;
+  left: 50%;
+  display: none;
+  min-width: 54px;
+  padding: 3px 5px;
+  border: 1px solid #778a8e;
+  border-radius: 3px;
+  color: #e7f0ef;
+  background: #111a1e;
+  font:
+    8px / 1.1 ui-monospace,
+    monospace;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.gridline-reverb-fader:hover output,
+.gridline-reverb-fader:focus-within output {
+  display: block;
+}
+
+.gridline-reverb-tempo {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  border: 0;
+  color: var(--reverb-label);
+  background: transparent;
+  font:
+    12px / 1 Georgia,
+    serif;
+  cursor: pointer;
+}
+
+.gridline-reverb-tempo__led {
+  width: 17px;
+  height: 17px;
+  border: 2px solid #1b2529;
+  border-radius: 50%;
+  background: radial-gradient(circle, #263238 0 42%, #151d21 44%);
+  box-shadow: 0 1px 2px #000;
+}
+
+.gridline-reverb-tempo.is-active .gridline-reverb-tempo__led {
+  background: radial-gradient(circle, #ffb0a8 0 36%, #754a4a 42%, #151d21 48%);
+  box-shadow: 0 0 7px rgb(244 153 147 / 38%);
+}
+
+.gridline-reverb-output {
+  display: grid;
+  grid-template-rows: 158px 1fr;
+  padding: 4px 8px 0;
+}
+
+.gridline-reverb-faders {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.gridline-reverb-fader {
+  position: relative;
+  display: grid;
+  grid-template-rows: 126px 20px;
+  place-items: center;
+}
+
+.gridline-reverb-fader__track {
+  position: relative;
+  width: 34px;
+  height: 122px;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 11px, rgb(171 192 193 / 14%) 11px 12px),
+    linear-gradient(90deg, transparent 15px, #131d21 15px 18px, transparent 18px);
+}
+
+.gridline-reverb .gridline-reverb-fader input {
+  position: absolute;
+  top: 51px;
+  left: -42px;
+  width: 118px;
+  height: 18px;
+  appearance: none;
+  background: transparent;
+  cursor: ns-resize;
+  transform: rotate(-90deg);
+}
+
+.gridline-reverb-fader input::-webkit-slider-thumb {
+  width: 22px;
+  height: 16px;
+  appearance: none;
+  border: 1px solid #172126;
+  border-radius: 2px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0 4px,
+      rgb(255 255 255 / 10%) 5px,
+      transparent 6px 9px,
+      rgb(0 0 0 / 30%) 10px 11px,
+      transparent 12px
+    ),
+    linear-gradient(#536268, #263238 45%, #172126 52%, #3e4b51);
+  box-shadow: 0 2px 4px #000;
+}
+
+.gridline-reverb-fader output {
+  top: 6px;
+}
+
+.gridline-reverb-separation {
+  display: grid;
+  grid-template-columns: 18px 1fr 18px;
+  align-items: end;
+  color: #96aeb0;
+  font-size: 11px;
+  text-align: center;
+}
+
+.gridline-reverb-separation .ui-knob {
+  gap: 1px;
+}
+
+.reverb-testbench {
+  min-height: 100vh;
+  padding: 28px;
+  color: #dbe7e7;
+  background: #090e11;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.reverb-testbench > header {
+  display: flex;
+  width: min-content;
+  min-width: 792px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.reverb-testbench > header > div:first-child {
+  display: grid;
+  gap: 3px;
+}
+
+.reverb-testbench > header span {
+  color: #6d8185;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+.reverb-testbench > header strong {
+  font-size: 14px;
+}
+.reverb-testbench__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.reverb-testbench button {
+  padding: 7px 11px;
+  border: 1px solid #3f5358;
+  border-radius: 4px;
+  color: #dae7e7;
+  background: #172126;
+  cursor: pointer;
+}
+.reverb-testbench button:hover {
+  background: #24343a;
+}
+.reverb-testbench__viewport {
+  width: 792px;
+  box-shadow: 0 20px 60px #000;
+}

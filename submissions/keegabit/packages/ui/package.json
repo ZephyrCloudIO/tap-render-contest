@@ -1,0 +1,30 @@
+{
+  "name": "@tap-daw/ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./blueprint.css": "./src/blueprint.css",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "check": "biome check src",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "@blueprintjs/core": "6.18.0",
+    "@tap-daw/vst-ui-kit": "workspace:*"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "@tap-daw/vst-delay",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./web/src/index.ts",
+    "./manifest": "./manifest.json",
+    "./descriptor": "./web/src/wam/descriptor.ts",
+    "./host": "./web/src/host/index.ts",
+    "./parameters": "./web/src/parameters.ts",
+    "./preview": "./web/src/preview.ts",
+    "./styles.css": "./web/src/styles.css",
+    "./wam": "./web/src/wam/index.ts"
+  },
+  "scripts": {
+    "build": "pnpm build:core && pnpm build:web",
+    "build:core": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release",
+    "build:native": "cmake -S . -B build-native -DCMAKE_BUILD_TYPE=Release -DGRIDLINE_BUILD_VST3=ON && cmake --build build-native --config Release",
+    "build:web": "tsc --noEmit",
+    "check": "biome check web",
+    "test": "pnpm build:core && ctest --test-dir build -C Release --output-on-failure",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tap-daw/ui": "workspace:*",
+    "@tap-daw/vst-ui-kit": "workspace:*",
+    "@webaudiomodules/api": "2.0.0-alpha.6",
+    "@webaudiomodules/sdk": "0.0.12",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "typescript": "7.0.2"
+  }
+}

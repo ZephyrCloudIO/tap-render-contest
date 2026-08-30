@@ -1,0 +1,147 @@
+.tape-machine {
+  box-sizing: border-box;
+  width: 720px;
+  height: 360px;
+  overflow: hidden;
+  color: #f0ded1;
+  border: 1px solid #171310;
+  background: radial-gradient(circle at 50% -20%, #493226 0, #261e1a 42%, #111719 100%);
+  font-family: Inter, system-ui, sans-serif;
+}
+.tape-machine * {
+  box-sizing: border-box;
+}
+.tape-machine header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 54px;
+  padding: 9px 20px;
+  border-bottom: 1px solid #120e0c;
+  box-shadow: 0 1px #ffffff0b;
+}
+.tape-machine header div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.tape-machine__kicker,
+.tape-machine__status {
+  color: #a77c61;
+  font-size: 9px;
+  font-style: normal;
+  letter-spacing: 0.2em;
+}
+.tape-machine header strong {
+  font-size: 20px;
+  letter-spacing: 0.04em;
+}
+.tape-machine__transport {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 142px;
+  overflow: hidden;
+  border-bottom: 1px solid #17110e;
+  background: linear-gradient(180deg, #171b1ccc, #101415ee);
+}
+.tape-machine__reel {
+  z-index: 2;
+  position: absolute;
+  left: 42px;
+  width: 104px;
+  height: 104px;
+  border: 8px solid #d78451;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#1c2325 0 12deg, #76503a 13deg 18deg, #1c2325 19deg 45deg);
+  box-shadow:
+    0 0 0 3px #0e1112,
+    inset 0 0 0 25px #171c1e,
+    0 10px 20px #0009;
+}
+.tape-machine__reel.is-right {
+  right: 42px;
+  left: auto;
+  transform: rotate(22deg);
+}
+.tape-machine__reel i {
+  position: absolute;
+  inset: 34px;
+  border: 3px solid #e6c0a3;
+  border-radius: 50%;
+  background: #22292a;
+}
+.tape-machine__path {
+  position: absolute;
+  inset: 14px auto auto 210px;
+  width: 300px;
+  height: 112px;
+}
+.tape-machine__path .tape {
+  fill: none;
+  stroke: #d4ad8f;
+  stroke-width: 2;
+  opacity: 0.75;
+}
+.tape-machine__path .response {
+  fill: none;
+  stroke: #e88c55;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 5px #e88c5566);
+}
+.tape-machine__badge {
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px;
+  color: #f1d8c4;
+  border: 1px solid #704e3b;
+  border-radius: 3px;
+  background: #171b1ee8;
+  box-shadow: 0 5px 15px #0009;
+}
+.tape-machine__badge-title {
+  font-size: 19px;
+  letter-spacing: 0.12em;
+}
+.tape-machine__badge-copy {
+  color: #a87557;
+  font-size: 7px;
+  letter-spacing: 0.2em;
+}
+.tape-machine__transport-readout {
+  position: absolute;
+  right: 171px;
+  bottom: 7px;
+  left: 171px;
+  display: flex;
+  justify-content: space-between;
+  color: #8e6b57;
+  font:
+    8px ui-monospace,
+    monospace;
+  letter-spacing: 0.1em;
+}
+.tape-machine__controls {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  place-items: center;
+  gap: 0 5px;
+  height: 164px;
+  padding: 8px 15px 10px;
+  background: linear-gradient(180deg, #2d211b, #1c1816);
+}
+.tape-machine__controls .ui-knob__indicator {
+  background: #e58c57;
+  box-shadow: 0 0 7px #e58c5766;
+}
+.tape-machine__controls .ui-knob:nth-child(n + 7) {
+  transform: translateX(58px);
+}
+.tape-machine-wam-gui {
+  display: block;
+  width: 720px;
+  height: 360px;
+}

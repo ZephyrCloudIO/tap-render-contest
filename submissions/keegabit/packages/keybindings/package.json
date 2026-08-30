@@ -1,0 +1,16 @@
+{
+  "name": "@tap-daw/keybindings",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./command-bus": "./src/commandBus.ts",
+    "./defaults": "./src/defaults.ts",
+    "./manager": "./src/KeybindingManager.ts",
+    "./types": "./src/types.ts"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}

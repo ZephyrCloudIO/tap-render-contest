@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-label="Bus Compressor preview">
+  <rect width="640" height="240" rx="12" fill="#151b1e"/>
+  <rect x="18" y="18" width="604" height="204" rx="8" fill="#20292d" stroke="#52646c"/>
+  <text x="42" y="54" fill="#c6d1d5" font-family="monospace" font-size="18">GRIDLINE BUS COMPRESSOR</text>
+  <g transform="translate(46 78)">
+    <path d="M0 96H548M0 64H548M0 32H548M0 0H548" stroke="#334147"/>
+    <path d="M0 92C82 88 142 86 205 78C277 68 312 46 348 26C397 0 473 3 548 5" fill="none" stroke="#6fc5c1" stroke-width="5"/>
+    <path d="M345 0V104" stroke="#ef9a63" stroke-dasharray="5 6"/>
+  </g>
+</svg>

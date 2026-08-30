@@ -1,0 +1,330 @@
+@import "@tap-daw/minimap/styles.css";
+
+.audio-graph {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #11171b;
+}
+
+.audio-graph-toolbar {
+  height: 33px;
+  flex: 0 0 33px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 10px;
+  border-bottom: 1px solid #29333a;
+  background: #20272c;
+  color: #98a5ad;
+  font: 9px monospace;
+  letter-spacing: 0.04em;
+}
+
+.audio-graph-toolbar > span:first-child {
+  color: #d8e1e6;
+  text-transform: uppercase;
+}
+
+.audio-graph-workspace {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 312px;
+}
+
+.audio-graph-workspace.is-inspector-collapsed {
+  grid-template-columns: minmax(0, 1fr) 34px;
+}
+
+.audio-graph-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.audio-graph-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.audio-graph-legend i {
+  width: 18px;
+  border-top: 2px solid #7bc7b3;
+}
+
+.audio-graph-legend .audio-graph-send {
+  border-top-color: #d3a65b;
+  border-top-style: dashed;
+}
+
+.audio-graph-zoom-hint {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.audio-graph-zoom-controls {
+  display: inline-flex;
+  overflow: hidden;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #44525b;
+  border-radius: 3px;
+  background: #151c21;
+}
+
+.audio-graph-zoom-controls > button {
+  height: 21px;
+  min-width: 24px;
+  padding: 0 6px;
+  border: 0;
+  border-right: 1px solid #354149;
+  background: transparent;
+  color: #dbe5e9;
+  cursor: pointer;
+  font: 10px monospace;
+}
+
+.audio-graph-zoom-controls > button:nth-child(2) {
+  min-width: 45px;
+}
+
+.audio-graph-zoom-controls > button:last-child {
+  border-right: 0;
+}
+
+.audio-graph-zoom-controls > button:hover:not(:disabled) {
+  background: #2b373e;
+}
+
+.audio-graph-zoom-controls > button:disabled {
+  color: #65727a;
+  cursor: default;
+}
+
+.audio-graph-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: calc(100% - 13px);
+  height: calc(100% - 13px);
+  overflow: hidden;
+  background-color: #11171b;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
+  background-size: 24px 24px;
+  cursor: default;
+  touch-action: none;
+}
+
+.audio-graph-canvas.is-panning {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.audio-graph-scrollbar {
+  position: absolute;
+  z-index: 5;
+  border: 1px solid #344149;
+  background: #12191d;
+  outline: none;
+}
+
+.audio-graph-scrollbar.is-horizontal {
+  right: 13px;
+  bottom: 0;
+  left: 0;
+  height: 13px;
+}
+
+.audio-graph-scrollbar.is-vertical {
+  top: 0;
+  right: 0;
+  bottom: 13px;
+  width: 13px;
+}
+
+.audio-graph-scrollbar:focus-visible {
+  border-color: #80cbb7;
+}
+
+.audio-graph-scrollbar-thumb {
+  position: absolute;
+  min-width: 20px;
+  min-height: 20px;
+  border: 1px solid #647780;
+  border-radius: 2px;
+  background: #35454d;
+  cursor: grab;
+}
+
+.audio-graph-scrollbar.is-horizontal .audio-graph-scrollbar-thumb {
+  top: 1px;
+  bottom: 1px;
+  min-height: 0;
+}
+
+.audio-graph-scrollbar.is-vertical .audio-graph-scrollbar-thumb {
+  right: 1px;
+  left: 1px;
+  min-width: 0;
+}
+
+.audio-graph-scrollbar-thumb:active {
+  background: #547069;
+  cursor: grabbing;
+}
+
+.audio-graph-scrollbar[aria-disabled="true"] .audio-graph-scrollbar-thumb {
+  border-color: #344149;
+  background: #202a30;
+  cursor: default;
+}
+
+.audio-graph-scrollbar-corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  width: 13px;
+  height: 13px;
+  border: 1px solid #344149;
+  background: #1b2429;
+}
+
+.audio-plugin-inspector {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-left: 1px solid #29333a;
+  background: #171e23;
+}
+
+.audio-plugin-inspector.is-collapsed {
+  padding: 5px 3px;
+}
+
+.audio-plugin-inspector-title {
+  min-height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.audio-plugin-inspector.is-collapsed .audio-plugin-inspector-title {
+  height: 100%;
+  margin: 0;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.audio-plugin-inspector-title > label {
+  color: #8f9ba2;
+  font: 9px monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.audio-plugin-inspector-title > button {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  padding: 0;
+  border: 1px solid #40505a;
+  border-radius: 3px;
+  background: #202a30;
+  color: #dbe5e9;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.audio-plugin-inspector > select {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 5px 7px;
+  border: 1px solid #40505a;
+  border-radius: 3px;
+  background: #10161a;
+  color: #dbe5e9;
+  font-size: 11px;
+}
+
+.audio-graph .audio-graph-minimap {
+  right: 25px;
+  width: min(286px, calc(100% - 24px));
+  height: 92px;
+  opacity: 0.76;
+  transition: opacity 120ms ease-out;
+}
+
+.audio-graph .audio-graph-minimap:hover,
+.audio-graph .audio-graph-minimap:has(.gridline-pip__viewport:active) {
+  opacity: 1;
+}
+.plugin-topology {
+  min-height: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.plugin-topology-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.plugin-topology-heading strong {
+  color: #e7edf0;
+  font-size: 12px;
+}
+
+.plugin-topology-heading span {
+  color: #84929b;
+  font: 9px monospace;
+}
+
+.plugin-topology-canvas {
+  min-height: 0;
+  flex: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #2c3840;
+  border-radius: 3px;
+  background-color: #10161a;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
+  background-size: 16px 16px;
+  touch-action: none;
+}
+
+.plugin-topology-canvas.is-panning {
+  cursor: grabbing;
+}
+
+.plugin-topology-contract {
+  margin: 8px 1px 0;
+  color: #8b99a1;
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+@media (max-width: 800px) {
+  .audio-graph-workspace {
+    grid-template-columns: minmax(0, 1fr) 252px;
+  }
+}

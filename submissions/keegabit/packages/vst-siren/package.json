@@ -1,0 +1,41 @@
+{
+  "name": "@tap-daw/vst-siren",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./web/src/index.ts",
+    "./manifest": "./manifest.json",
+    "./metadata": "./web/src/metadata.ts",
+    "./parameters": "./web/src/parameters.ts",
+    "./preview": "./web/src/preview.ts",
+    "./host": "./web/src/host/index.ts",
+    "./styles.css": "./web/src/styles.css"
+  },
+  "scripts": {
+    "configure": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug",
+    "build": "pnpm build:core && pnpm build:web",
+    "build:core": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release",
+    "build:web": "rsbuild build --config rsbuild.config.ts",
+    "check": "biome check web rsbuild.config.ts",
+    "dev": "rsbuild dev --config rsbuild.config.ts --open false",
+    "test": "pnpm build:core && ctest --test-dir build -C Release --output-on-failure",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tap-daw/testbench-vst": "workspace:*",
+    "@tap-daw/ui": "workspace:*",
+    "@tap-daw/vst-ui-kit": "workspace:*",
+    "@webaudiomodules/api": "2.0.0-alpha.6",
+    "@webaudiomodules/sdk": "0.0.12",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@rsbuild/core": "2.1.10",
+    "@rsbuild/plugin-react": "2.1.0",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,43 @@
+@import "@tap-daw/ui/styles.css";
+
+.gridline-lp {
+  width: 286px;
+  overflow: hidden;
+  color: #edf0ec;
+  border: 1px solid #252b2b;
+  border-radius: 8px;
+  background: linear-gradient(155deg, #303737, #191d1e);
+  box-shadow:
+    0 14px 32px #0008,
+    inset 0 1px #ffffff12;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.gridline-lp header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 11px 15px 9px;
+  border-bottom: 1px solid #0e1111;
+  color: #91a09b;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+
+.gridline-lp header strong {
+  color: #bfe85d;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.gridline-lp__controls {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding: 18px 24px 20px;
+}
+
+.gridline-lp .ui-knob__indicator {
+  background: #c8f36b;
+}

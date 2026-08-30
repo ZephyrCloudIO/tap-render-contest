@@ -1,0 +1,72 @@
+import type { PluginPresetDefinition } from "@tap-daw/vst-ui-kit";
+import type { TapeMachineParameterId } from "./parameters";
+
+export const TAPE_MACHINE_PRESETS = [
+  { id: "init", name: "Init", parameters: {} },
+  {
+    id: "warm-glue",
+    name: "Warm Glue",
+    parameters: {
+      drive: 4,
+      saturation: 58,
+      bias: 10,
+      tone: 61,
+      wow: 6,
+      flutter: 5,
+      noise: -68,
+      mix: 100,
+      output: -2,
+    },
+  },
+  {
+    id: "worn-cassette",
+    name: "Worn Cassette",
+    parameters: {
+      drive: 8,
+      saturation: 72,
+      bias: -12,
+      tone: 42,
+      wow: 38,
+      flutter: 29,
+      noise: -52,
+      mix: 88,
+      output: -4,
+      degradeBits: 14,
+      degradePostFilter: 7200,
+    },
+  },
+  {
+    id: "crushed-loop",
+    name: "Crushed Loop",
+    parameters: {
+      drive: 16,
+      saturation: 90,
+      bias: 34,
+      tone: 28,
+      wow: 18,
+      flutter: 42,
+      noise: -48,
+      mix: 100,
+      output: -7,
+      degradeBits: 8,
+      degradePostFilter: 3900,
+    },
+  },
+  {
+    id: "clean-head",
+    name: "Clean Head",
+    parameters: {
+      drive: -4,
+      saturation: 18,
+      bias: 0,
+      tone: 78,
+      wow: 1,
+      flutter: 1,
+      noise: -80,
+      mix: 100,
+      output: 0,
+      degradeBits: 24,
+      degradePostFilter: 20000,
+    },
+  },
+] as const satisfies readonly PluginPresetDefinition<TapeMachineParameterId>[];
