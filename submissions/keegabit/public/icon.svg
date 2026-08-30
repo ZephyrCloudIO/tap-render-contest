@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Dumb FL Studio</title>
+  <rect width="512" height="512" rx="112" fill="#111b26"/>
+  <rect x="56" y="72" width="400" height="368" rx="64" fill="#253544"/>
+  <rect x="80" y="96" width="352" height="176" rx="40" fill="#0f1923"/>
+  <path d="M112 190h42v-28h36v56h36v-88h36v116h36v-44h36v24h42" fill="none" stroke="#ff8366" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"/>
+  <circle cx="116" cy="326" r="20" fill="#55c8cd"/>
+  <circle cx="192" cy="326" r="20" fill="#55c8cd"/>
+  <circle cx="268" cy="326" r="20" fill="#55c8cd"/>
+  <circle cx="344" cy="326" r="20" fill="#55c8cd"/>
+  <rect x="96" y="374" width="320" height="26" rx="13" fill="#ff8366"/>
+</svg>

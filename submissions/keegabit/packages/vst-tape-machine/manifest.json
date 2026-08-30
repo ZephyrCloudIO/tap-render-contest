@@ -1,0 +1,45 @@
+{
+  "manifestVersion": 2,
+  "id": "audio.gridline.tape-machine",
+  "slug": "tape-machine",
+  "name": "Tape Machine",
+  "vendor": "Gridline Audio",
+  "description": "A stereo tape colour, transport modulation, hiss, and degradation effect.",
+  "kind": "effect",
+  "formats": ["wam2"],
+  "editor": { "width": 720, "height": 360 },
+  "preview": "preview.svg",
+  "audio": {
+    "inputs": 1,
+    "outputs": 1,
+    "channels": "explicit-stereo",
+    "latencySamples": 240,
+    "tailSeconds": 0.05
+  },
+  "state": {
+    "schemaVersion": 1,
+    "format": "gridline-plugin-state",
+    "presetPolicy": "parameters-only"
+  },
+  "parameterSource": "web/src/parameters.ts",
+  "parameterIds": [
+    "drive",
+    "saturation",
+    "bias",
+    "tone",
+    "wow",
+    "flutter",
+    "noise",
+    "mix",
+    "output",
+    "degradeBits",
+    "degradePostFilter"
+  ],
+  "parameterTypes": { "default": "continuous", "overrides": { "degradeBits": "integer" } },
+  "presets": {
+    "factory": "web/src/presets.ts",
+    "userState": "state.parameters",
+    "user": true,
+    "selector": "@tap-daw/vst-ui-kit/PluginPresetSelector"
+  }
+}

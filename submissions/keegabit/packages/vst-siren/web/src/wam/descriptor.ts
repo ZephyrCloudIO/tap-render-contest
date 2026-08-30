@@ -1,0 +1,26 @@
+import type { WamDescriptor } from "@webaudiomodules/api";
+
+export const sirenDescriptor: WamDescriptor = {
+  identifier: "audio.gridline.siren",
+  name: "Siren",
+  vendor: "Gridline Audio",
+  description: "An original cross-platform wavetable instrument",
+  version: "0.1.0",
+  apiVersion: "2.0.0",
+  thumbnail: "",
+  keywords: ["instrument", "synthesizer", "wavetable"],
+  isInstrument: true,
+  website: "",
+  hasAudioInput: false,
+  hasAudioOutput: true,
+  hasAutomationInput: true,
+  hasAutomationOutput: false,
+  hasMidiInput: true,
+  hasMidiOutput: false,
+  hasMpeInput: false,
+  hasMpeOutput: false,
+  hasOscInput: false,
+  hasOscOutput: false,
+  hasSysexInput: false,
+  hasSysexOutput: false,
+};

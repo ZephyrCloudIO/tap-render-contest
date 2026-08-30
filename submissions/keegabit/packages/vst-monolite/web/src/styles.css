@@ -1,0 +1,55 @@
+@import "@tap-daw/ui/styles.css";
+.monolite {
+  width: 520px;
+  height: 250px;
+  overflow: hidden;
+  border: 1px solid #4d4561;
+  border-radius: 10px;
+  color: #f2eef8;
+  background: linear-gradient(145deg, #302b3c, #121019 70%);
+  box-shadow:
+    0 16px 36px #0009,
+    inset 0 1px #ffffff10;
+  font-family: Inter, system-ui, sans-serif;
+}
+.monolite header {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  border-bottom: 1px solid #09070d;
+}
+.monolite header div {
+  display: grid;
+  gap: 4px;
+}
+.monolite header span,
+.monolite header em {
+  color: #978ba9;
+  font-size: 9px;
+  font-style: normal;
+  letter-spacing: 0.2em;
+}
+.monolite header strong {
+  color: #c9a6ff;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+}
+.monolite__controls {
+  display: grid;
+  grid-template-columns: 92px repeat(4, 1fr);
+  align-items: center;
+  gap: 18px 9px;
+  padding: 18px 20px;
+}
+.monolite .vst-selector {
+  grid-row: span 2;
+  align-self: stretch;
+}
+.monolite .vst-selector select {
+  width: 100%;
+}
+.monolite .ui-knob__indicator {
+  background: #c9a6ff;
+}

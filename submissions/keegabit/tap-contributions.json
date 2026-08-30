@@ -1,0 +1,911 @@
+[
+  {
+    "kind": "mcp.server",
+    "id": "gridline-tools",
+    "apiVersion": 1,
+    "targets": {
+      "quickjs": {
+        "expose": "./mcp/gridline-tools",
+        "runtime": "quickjs"
+      }
+    },
+    "lifecycleScope": "contribution",
+    "options": {
+      "protocolVersion": "2025-11-25",
+      "implementation": {
+        "type": "package-runtime"
+      },
+      "consumerPolicy": {
+        "contributionIds": [
+          "gridline-producer",
+          "gridline-composer",
+          "gridline-mix-architect"
+        ],
+        "externalConsumers": [
+          "selected-specialists"
+        ]
+      }
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-get-composition-guide",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "get_composition_guide"
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-create-song",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "create_song",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-generate-song",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "generate_song",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-compose-chord-progression",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "compose_chord_progression",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-compose-melody",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "compose_melody",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-compose-arpeggio",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "compose_arpeggio",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-build-effect-chain",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "build_effect_chain",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-get-project",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "get_project",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-edit-project",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "edit_project",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-import-midi",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "import_midi",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-export-midi",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "export_midi",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-list-actions",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "list_actions"
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-get-transport",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "get_transport",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-control-transport",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "control_transport",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-list-channels",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "list_channels",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-get-step-grid",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "get_step_grid",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-get-piano-roll",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "get_piano_roll",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-trigger-midi-notes",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "trigger_midi_notes",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-get-plugin-info",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "get_plugin_info",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-navigate-plugin-preset",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "navigate_plugin_preset",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-list-plugin-presets",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "list_plugin_presets",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-save-plugin-preset",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "save_plugin_preset",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-apply-plugin-preset",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "apply_plugin_preset",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-delete-plugin-preset",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "delete_plugin_preset",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-auto-trigger-piano-roll",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "auto_trigger_piano_roll",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "mcp.tool",
+    "id": "gridline-get-action-log",
+    "apiVersion": 1,
+    "options": {
+      "serverContributionId": "gridline-tools",
+      "toolName": "get_action_log",
+      "storageReads": [
+        {
+          "namespace": "gridline-projects",
+          "keyTemplate": "library"
+        }
+      ],
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    },
+    "authorization": {
+      "effects": [
+        {
+          "kind": "storage",
+          "resources": [
+            "gridline-projects"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "permission.catalog",
+    "id": "gridline-permissions",
+    "apiVersion": 1,
+    "options": {
+      "actions": [
+        {
+          "id": "gridline.view",
+          "resource": "tap.gridline-daw:view",
+          "scopes": [
+            "workspace"
+          ],
+          "directActors": [
+            "human"
+          ],
+          "delegatedActors": [
+            "specialist"
+          ],
+          "autonomyCeiling": "listen",
+          "consent": "none",
+          "risk": "read"
+        },
+        {
+          "id": "channels.read",
+          "resource": "channel-timeline",
+          "scopes": [
+            "channel"
+          ],
+          "directActors": [
+            "human"
+          ],
+          "delegatedActors": [
+            "specialist"
+          ],
+          "autonomyCeiling": "listen",
+          "consent": "none",
+          "risk": "read"
+        }
+      ],
+      "levels": [
+        {
+          "id": "gridline-assistant",
+          "actions": [
+            "gridline.view",
+            "channels.read"
+          ],
+          "assignableTo": [
+            "human",
+            "specialist"
+          ]
+        }
+      ],
+      "roleRecommendations": [
+        {
+          "actor": "human",
+          "workspaceRole": "member",
+          "level": "gridline-assistant"
+        }
+      ]
+    }
+  }
+]

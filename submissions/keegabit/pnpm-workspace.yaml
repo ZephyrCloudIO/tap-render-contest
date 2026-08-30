@@ -1,0 +1,9 @@
+packages:
+  - "."
+  - "packages/*"
+allowBuilds:
+  core-js: true
+  esbuild: true
+patchedDependencies:
+  "@theaiplatform/miniapp-sdk@0.13.0": patches/@theaiplatform__miniapp-sdk@0.13.0.patch
+  "@webaudiomodules/sdk@0.0.12": patches/@webaudiomodules__sdk@0.0.12.patch

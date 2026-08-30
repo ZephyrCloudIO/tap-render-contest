@@ -1,0 +1,266 @@
+.tap-sampler {
+  display: flex;
+  min-height: 570px;
+  flex-direction: column;
+  color: #d5dce0;
+  font:
+    11px / 1.25 system-ui,
+    sans-serif;
+}
+.tap-sampler__waveform {
+  position: relative;
+  height: 148px;
+  flex: 0 0 148px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border: 1px solid #354048;
+  border-radius: 4px;
+  background: linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px), #11171b;
+  background-size: 100% 25%;
+  cursor: grab;
+}
+.tap-sampler__waveform:active {
+  cursor: grabbing;
+}
+.tap-sampler__waveform.is-sample-drop-target {
+  border-color: #e0a55a;
+  background:
+    linear-gradient(rgb(224 165 90 / 13%) 1px, transparent 1px),
+    #1a1b17;
+  box-shadow: inset 0 0 0 1px rgb(224 165 90 / 32%);
+}
+.tap-sampler__waveform svg {
+  width: 100%;
+  height: 100%;
+}
+.tap-sampler__waveform polygon {
+  fill: rgb(141 169 91 / 22%);
+  stroke: #aebdc1;
+  stroke-width: 0.9;
+  vector-effect: non-scaling-stroke;
+}
+.tap-sampler__waveform .tap-sampler__waveform-source {
+  fill: rgb(122 138 146 / 12%);
+  stroke: rgb(142 158 166 / 38%);
+}
+.tap-sampler__waveform .tap-sampler__waveform-active {
+  fill: rgb(224 165 90 / 20%);
+  stroke: #bdc8cc;
+}
+.tap-sampler__waveform-muted {
+  fill: rgb(3 7 9 / 68%);
+}
+.tap-sampler__waveform-crossfade {
+  fill: rgb(224 165 90 / 12%);
+  stroke: #e0a55a;
+  stroke-dasharray: 2 2;
+  vector-effect: non-scaling-stroke;
+}
+.tap-sampler__waveform-marker {
+  stroke: #e0a55a;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.tap-sampler__waveform-label {
+  fill: #e8b56f;
+  font:
+    5px ui-monospace,
+    monospace;
+  letter-spacing: 0.06em;
+}
+.tap-sampler__empty-wave {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: #66757d;
+  font-size: 10px;
+}
+.tap-sampler__drag-hint {
+  position: absolute;
+  right: 7px;
+  bottom: 6px;
+  padding: 3px 5px;
+  border-radius: 3px;
+  background: rgb(0 0 0 / 48%);
+  color: #abb8bd;
+  font-size: 9px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.tap-sampler__waveform:hover .tap-sampler__drag-hint {
+  opacity: 1;
+}
+.tap-sampler__waveform.is-sample-drop-target .tap-sampler__drag-hint {
+  opacity: 1;
+  color: #f1c47f;
+}
+.tap-sampler__source {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+  padding: 9px;
+  border: 1px solid #2b343c;
+  border-radius: 4px;
+  background: #13181d;
+}
+.tap-sampler__source small {
+  margin-top: 3px;
+  color: #70808a;
+  font:
+    9px ui-monospace,
+    monospace;
+}
+.tap-sampler__eyebrow,
+.tap-sampler__knob b {
+  color: #8b9aa2;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tap-sampler__processing {
+  margin: 0;
+  padding: 9px 0 12px;
+  border: 0;
+  border-top: 1px solid #2b343c;
+}
+.tap-sampler__processing legend {
+  padding: 0;
+  color: #aeb8be;
+  font-size: 12px;
+}
+.tap-sampler__effects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 10px;
+  margin: 5px 0 11px;
+}
+.tap-sampler__effect {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #aab6bb;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.tap-sampler__effect > span {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
+  border: 1px solid #65737b;
+  border-radius: 50%;
+  background: #151b1f;
+  box-shadow: inset 0 0 0 2px #0e1316;
+}
+.tap-sampler__effect.is-enabled > span {
+  border-color: #e0a55a;
+  background: #e0a55a;
+}
+.tap-sampler__effect:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+.tap-sampler__process-knobs {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.tap-sampler__stretch {
+  display: grid;
+  grid-template-columns: 1fr minmax(130px, 1.2fr);
+  gap: 12px;
+  margin: 0;
+  padding: 9px 0 11px;
+  border: 0;
+  border-top: 1px solid #2b343c;
+}
+.tap-sampler__stretch legend {
+  padding: 0;
+  color: #aeb8be;
+  font-size: 12px;
+}
+.tap-sampler__knobs {
+  display: flex;
+  gap: 9px;
+}
+.tap-sampler__knob {
+  position: relative;
+  display: grid;
+  width: 45px;
+  justify-items: center;
+  gap: 2px;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+.tap-sampler__knob:focus-visible {
+  outline: 1px solid #e0a55a;
+  outline-offset: 3px;
+}
+.tap-sampler__knob-dial {
+  position: relative;
+  width: 35px;
+  height: 35px;
+  border: 1px solid #56646d;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, #56616a, #1b2329 67%);
+  box-shadow: 0 0 0 3px #11161a;
+}
+.tap-sampler__knob-dial i {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 1px;
+  height: 10px;
+  transform: translateX(-50%) rotate(var(--rotation));
+  transform-origin: 50% 13px;
+  background: #e0a55a;
+}
+.tap-sampler__knob small {
+  color: #b7c4c8;
+  font:
+    8px ui-monospace,
+    monospace;
+  white-space: nowrap;
+}
+.tap-sampler__mode {
+  align-self: center;
+  display: grid;
+  gap: 4px;
+  color: #b8c4c8;
+  font-size: 11px;
+}
+.tap-sampler__mode select {
+  min-width: 130px;
+  padding: 5px 7px;
+  border: 1px solid #364149;
+  border-radius: 3px;
+  outline: none;
+  background: #1a2126;
+  color: #d6dce0;
+}
+.tap-sampler__actions {
+  display: flex;
+  gap: 7px;
+  margin-top: auto;
+}
+.tap-sampler__actions button {
+  padding: 5px 9px;
+  border: 1px solid #3b474f;
+  border-radius: 3px;
+  background: #20292f;
+  color: #c8d2d6;
+  cursor: pointer;
+  font-size: 10px;
+}
+.tap-sampler__actions button:hover:not(:disabled) {
+  background: #2d3940;
+}
+.tap-sampler__actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}

@@ -1,0 +1,50 @@
+{
+  "name": "@tap-daw/vst-webler",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./web/src/index.ts",
+    "./manifest": "./manifest.json",
+    "./metadata": "./web/src/metadata.ts",
+    "./parameters": "./contract/src/generated.ts",
+    "./presets": "./contract/src/presets.ts",
+    "./state": "./web/src/state.ts",
+    "./host": "./web/src/instrument.ts",
+    "./preview": "./web/src/preview.ts",
+    "./styles.css": "./web/src/styles.css"
+  },
+  "scripts": {
+    "build": "pnpm build:core && pnpm build:web",
+    "build:core": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release",
+    "build:native": "cmake -S native -B native/build -A x64 -DCMAKE_BUILD_TYPE=Release && cmake --build native/build --config Release",
+    "build:wasm": "powershell -NoProfile -ExecutionPolicy Bypass -File web/scripts/build-wasm.ps1 && node web/scripts/bundle-processor.mjs && node web/scripts/copy-assets.mjs",
+    "build:web": "rsbuild build --config rsbuild.config.ts",
+    "check": "node contract/scripts/generate.mjs --check && biome check web/src web/tests web/scripts web/worklet contract/scripts rsbuild.config.ts vitest.config.ts",
+    "contract:generate": "node contract/scripts/generate.mjs",
+    "dev": "rsbuild dev --config rsbuild.config.ts --open false",
+    "perf:core": "pnpm build:core && node tests/run-performance.mjs",
+    "perf:worklet": "vitest bench --run --config vitest.config.ts",
+    "preview": "rsbuild preview --config rsbuild.config.ts --port 4388",
+    "test": "pnpm test:core && pnpm test:web",
+    "test:core": "pnpm build:core && ctest --test-dir build -C Release --output-on-failure",
+    "test:native": "pnpm build:native && ctest --test-dir native/build -C Release --output-on-failure",
+    "test:parity": "pnpm build:core && pnpm build:wasm && node tests/parity.mjs",
+    "test:web": "vitest run --config vitest.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tap-daw/vst-ui-kit": "workspace:*",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@rsbuild/core": "2.1.10",
+    "@rsbuild/plugin-react": "2.1.0",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "esbuild": "0.27.0",
+    "typescript": "7.0.2",
+    "vitest": "4.1.10"
+  }
+}

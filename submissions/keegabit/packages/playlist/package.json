@@ -1,0 +1,35 @@
+{
+  "name": "@tap-daw/playlist",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "build": "rsbuild build",
+    "check": "biome check src tests rsbuild.config.ts",
+    "dev": "rsbuild dev --open false",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "dependencies": {
+    "@blueprintjs/core": "6.18.0",
+    "@tap-daw/midi-layout-preview": "workspace:*",
+    "@tap-daw/minimap": "workspace:*"
+  },
+  "devDependencies": {
+    "@rsbuild/core": "2.1.10",
+    "@rsbuild/plugin-react": "2.1.0",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "typescript": "7.0.2",
+    "vitest": "4.1.10"
+  }
+}

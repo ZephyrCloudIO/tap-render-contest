@@ -1,0 +1,39 @@
+{
+  "name": "@tap-daw/vst-monolite",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./web/src/index.ts",
+    "./descriptor": "./web/src/wam/descriptor.ts",
+    "./host": "./web/src/host/MonoLiteHostInstrument.ts",
+    "./manifest": "./manifest.json",
+    "./metadata": "./web/src/metadata.ts",
+    "./parameters": "./web/src/parameters.ts",
+    "./preview": "./web/src/preview.ts",
+    "./styles.css": "./web/src/styles.css",
+    "./wam": "./web/src/wam/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "build:core": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release",
+    "check": "biome check web",
+    "perf:core": "pnpm build:core && node scripts/benchmark.mjs",
+    "test": "tsc --noEmit",
+    "test:core": "pnpm build:core && ctest --test-dir build -C Release --output-on-failure",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tap-daw/ui": "workspace:*",
+    "@tap-daw/vst-ui-kit": "workspace:*",
+    "@webaudiomodules/api": "2.0.0-alpha.6",
+    "@webaudiomodules/sdk": "0.0.12",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,251 @@
+@import "@tap-daw/minimap/styles.css";
+
+.gridline-playlist,
+.gridline-playlist * {
+  box-sizing: border-box;
+}
+
+.gridline-playlist {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #35434c;
+  border-radius: 5px;
+  background: #10171c;
+  color: #d7e0e5;
+  font:
+    11px / 1.2 Inter,
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+  user-select: none;
+}
+
+.gridline-playlist:focus {
+  outline: none;
+}
+.gridline-playlist__toolbar {
+  z-index: 2;
+  display: flex;
+  min-height: 38px;
+  flex: 0 0 38px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px;
+  border-bottom: 1px solid #3a4851;
+  background: linear-gradient(#2c3941, #202b32);
+  box-shadow: inset 0 1px rgb(255 255 255 / 7%);
+}
+.gridline-playlist__tool-group {
+  display: flex;
+  gap: 3px;
+}
+.gridline-playlist__toolbar button,
+.gridline-playlist__toolbar select {
+  height: 25px;
+  border: 1px solid #4c5b64;
+  border-radius: 3px;
+  background: #182128;
+  color: #b9c5cb;
+  cursor: pointer;
+  font: inherit;
+}
+.gridline-playlist__toolbar button {
+  min-width: 48px;
+  text-transform: capitalize;
+}
+.gridline-playlist__toolbar button:hover,
+.gridline-playlist__toolbar button.is-active {
+  border-color: #df8b4d;
+  background: #5a3827;
+  color: #ffd3ad;
+}
+.gridline-playlist__toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #87969e;
+}
+.gridline-playlist__toolbar select {
+  min-width: 82px;
+  padding: 0 5px;
+}
+.gridline-playlist__readout {
+  color: #d0d9de;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.gridline-playlist__hint {
+  margin-left: auto;
+  color: #75848c;
+}
+.gridline-playlist__snap-label {
+  color: #6bd2c6;
+  font:
+    10px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+.gridline-playlist__scrollport {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #53636d #182127;
+  scrollbar-width: thin;
+}
+.gridline-playlist__horizontal-scrollbar {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 13px;
+  min-height: 13px;
+  border-top: 1px solid #29363e;
+  background: #121a1f;
+  touch-action: none;
+}
+.gridline-playlist__horizontal-scrollbar-thumb {
+  position: absolute;
+  top: 2px;
+  height: 8px;
+  min-width: 36px;
+  padding: 0;
+  border: 1px solid #53656f;
+  border-radius: 3px;
+  background: #30414a;
+  box-shadow: inset 0 1px rgb(255 255 255 / 8%);
+  cursor: grab;
+  touch-action: none;
+}
+.gridline-playlist__horizontal-scrollbar-thumb:hover {
+  border-color: #78909b;
+  background: #3a505b;
+}
+.gridline-playlist__horizontal-scrollbar-thumb:active {
+  cursor: grabbing;
+  background: #46606b;
+}
+.gridline-playlist__horizontal-scrollbar-edge {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 9px;
+  cursor: ew-resize;
+}
+.gridline-playlist__horizontal-scrollbar-edge.is-left {
+  left: -1px;
+}
+.gridline-playlist__horizontal-scrollbar-edge.is-right {
+  right: -1px;
+}
+.gridline-playlist__sizer {
+  position: relative;
+}
+.gridline-playlist__canvas-stack {
+  position: sticky;
+  top: 0;
+  left: 0;
+  display: block;
+}
+.gridline-playlist__canvas,
+.gridline-playlist__interaction-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.gridline-playlist__canvas {
+  pointer-events: none;
+}
+.gridline-playlist__interaction-canvas {
+  cursor: default;
+  touch-action: none;
+}
+.gridline-playlist__minimap {
+  position: absolute;
+  z-index: 8;
+  right: 15px;
+  bottom: 18px;
+  width: clamp(220px, 29vw, 340px);
+  aspect-ratio: 2.8;
+  overflow: hidden;
+  border: 1px solid #52616a;
+  border-radius: 4px;
+  background: #0d151a;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 34%);
+  opacity: 0.76;
+  cursor: default;
+  touch-action: none;
+}
+.gridline-playlist__minimap:hover {
+  opacity: 1;
+}
+.gridline-playlist__minimap canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gridline-playlist__minimap-viewport {
+  position: absolute;
+  min-width: 2px;
+  min-height: 2px;
+  border: 1.5px solid #65c9f5;
+  background: rgb(55 167 220 / 9%);
+  box-shadow:
+    0 0 0 1px rgb(5 17 24 / 70%),
+    inset 0 0 12px rgb(70 183 235 / 9%);
+  pointer-events: none;
+}
+
+.gridline-playlist .gridline-pip {
+  top: auto;
+  bottom: 12px;
+}
+
+.gridline-playlist__track-menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 190px;
+  border: 1px solid #394550;
+  border-radius: 4px;
+  background: #1b2229;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 45%);
+}
+
+.gridline-playlist__track-menu .bp6-menu {
+  min-width: 188px;
+  background: transparent;
+}
+
+.gridline-playlist__track-menu .bp6-menu-item-label input {
+  width: 24px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .gridline-playlist__hint {
+    display: none;
+  }
+  .gridline-playlist__toolbar {
+    gap: 5px;
+  }
+  .gridline-playlist__toolbar button {
+    min-width: 38px;
+  }
+  .gridline-playlist__readout {
+    display: none;
+  }
+}

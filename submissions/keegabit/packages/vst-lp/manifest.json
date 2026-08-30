@@ -1,0 +1,34 @@
+{
+  "manifestVersion": 2,
+  "id": "audio.gridline.lp",
+  "slug": "lp",
+  "name": "Gridline LP",
+  "vendor": "Gridline Audio",
+  "description": "A compact resonant low-pass filter.",
+  "kind": "effect",
+  "formats": ["wam2", "vst3"],
+  "editor": { "width": 286, "height": 155 },
+  "preview": "preview.png",
+  "audio": {
+    "inputs": 1,
+    "outputs": 1,
+    "channels": "explicit-stereo",
+    "latencySamples": 0,
+    "tailSeconds": 0
+  },
+  "state": {
+    "schemaVersion": 1,
+    "format": "gridline-plugin-state",
+    "presetPolicy": "parameters-only"
+  },
+  "parameterSource": "web/src/parameters.ts",
+  "parameterIds": ["cutoff", "resonance"],
+  "parameterTypes": { "default": "continuous", "overrides": {} },
+  "native": { "bundleId": "audio.gridline.lp", "manufacturerCode": "Grid", "pluginCode": "GLpf" },
+  "presets": {
+    "factory": "web/src/presets.ts",
+    "userState": "state.parameters",
+    "user": true,
+    "selector": "@tap-daw/vst-ui-kit/PluginPresetSelector"
+  }
+}

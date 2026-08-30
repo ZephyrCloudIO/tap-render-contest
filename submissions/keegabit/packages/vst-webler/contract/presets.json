@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "presets": [
+    { "id": "init", "name": "Init", "parameters": {} },
+    {
+      "id": "warm-pad",
+      "name": "Warm Pad",
+      "parameters": {
+        "env.attack": 0.8,
+        "env.decay": 1.4,
+        "env.sustain": 0.76,
+        "env.release": 3.8,
+        "vcf.cutoff": 4200,
+        "vcf.resonance": 0.22,
+        "dco.pwmSource": 1,
+        "dco.pwmAmount": 0.16,
+        "chorus.mode": 1
+      }
+    },
+    {
+      "id": "pwm-strings",
+      "name": "PWM Strings",
+      "parameters": {
+        "dco.sawEnabled": 0,
+        "dco.pulseEnabled": 1,
+        "dco.pwmSource": 1,
+        "dco.pwmAmount": 0.32,
+        "lfo.rate": 0.42,
+        "env.attack": 0.35,
+        "env.release": 2.2,
+        "chorus.mode": 3
+      }
+    },
+    {
+      "id": "copper-pluck",
+      "name": "Copper Pluck",
+      "parameters": {
+        "env.attack": 0.002,
+        "env.decay": 0.22,
+        "env.sustain": 0.05,
+        "env.release": 0.18,
+        "vcf.cutoff": 2400,
+        "vcf.envelopeAmount": 0.75,
+        "chorus.mode": 0
+      }
+    },
+    {
+      "id": "sub-bass",
+      "name": "Sub Bass",
+      "parameters": {
+        "master.octave": -1,
+        "dco.pulseEnabled": 0,
+        "dco.subLevel": 0.75,
+        "vcf.cutoff": 950,
+        "vcf.resonance": 0.08,
+        "env.attack": 0.004,
+        "env.release": 0.14,
+        "chorus.mode": 0
+      }
+    },
+    {
+      "id": "chorus-lead",
+      "name": "Chorus Lead",
+      "parameters": {
+        "dco.pitchMod": 0.18,
+        "lfo.rate": 5.2,
+        "vcf.cutoff": 7600,
+        "vcf.resonance": 0.28,
+        "env.attack": 0.015,
+        "env.release": 0.7,
+        "chorus.mode": 2
+      }
+    }
+  ]
+}

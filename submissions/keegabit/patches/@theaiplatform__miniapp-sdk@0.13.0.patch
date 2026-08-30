@@ -1,0 +1,23 @@
+diff --git a/dist/rspack/index.js b/dist/rspack/index.js
+index fcf3ceb..b1d0c5a 100644
+--- a/dist/rspack/index.js
++++ b/dist/rspack/index.js
+@@ -7630,12 +7630,17 @@ const assertFederationExposeSet = (manifest, descriptorExposes, assetPath)=>{
+     if (new Set(manifestExposes).size !== manifestExposes.length || manifestExposes.join('\0') !== expectedExposes.join('\0')) throw new Error(`${assetPath} Federation exposes must exactly match the TAP Miniapp build manifest. Build manifest: ${expectedExposes.join(', ')}; artifact: ${manifestExposes.join(', ')}.`);
+ };
++const normalizedAssetDigest = (digest)=>{
++    const match = /^sha256:([0-9a-f]{64})$/u.exec(digest);
++    if (!match) return digest;
++    return `sha256-${Buffer.from(match[1], 'hex').toString('base64')}`;
++};
+ const integrityForAssetGraph = (assetNames, lock)=>{
+     const graph = [
+         ...new Set(assetNames)
+     ].sort().flatMap((assetName)=>{
+         const asset = lockedPackageAsset(lock, assetName);
+         return asset ? [
+-            `${assetName}\0${asset.digest}`
++            `${assetName}\0${normalizedAssetDigest(asset.digest)}`
+         ] : [];
+     }).join('\n');
+     if (0 === graph.length) throw new Error('TAP package expose resolved to an empty asset graph.');

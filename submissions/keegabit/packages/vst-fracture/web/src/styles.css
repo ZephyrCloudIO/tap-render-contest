@@ -1,0 +1,388 @@
+.fracture-wam-gui,
+.fracture-wam-gui > div,
+.fracture-wam-gui .vst-parameter-context-root {
+  width: 1180px;
+  height: 660px;
+  margin: 0;
+}
+
+.fracture {
+  --vst-ui-accent: #ff725c;
+  --vst-ui-text: #e8f2f7;
+  --vst-ui-muted: #7f939e;
+  box-sizing: border-box;
+  width: 1180px;
+  height: 660px;
+  overflow: hidden;
+  border: 1px solid #344754;
+  background:
+    radial-gradient(circle at 44% 20%, rgb(35 57 69 / 38%), transparent 34%),
+    linear-gradient(145deg, #101820, #080c11 68%);
+  color: #dce9ee;
+  font-family: Inter, system-ui, sans-serif;
+  user-select: none;
+}
+
+.fracture *,
+.fracture *::before,
+.fracture *::after {
+  box-sizing: border-box;
+}
+.fracture button,
+.fracture select {
+  font: inherit;
+}
+
+.fracture__header {
+  height: 78px;
+  display: grid;
+  grid-template-columns: 225px 160px 1fr 155px;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 1px solid #273944;
+  background: linear-gradient(180deg, #17232c, #10171d);
+}
+
+.fracture__brand {
+  display: grid;
+  gap: 1px;
+}
+.fracture__brand span,
+.fracture__section-label {
+  color: #8298a4;
+  font:
+    700 9px / 1.1 ui-monospace,
+    monospace;
+  letter-spacing: 0.17em;
+}
+.fracture__brand strong {
+  color: #f0f7fa;
+  font:
+    850 29px / 0.95 ui-monospace,
+    monospace;
+  letter-spacing: 0.11em;
+}
+.fracture__brand strong::after {
+  content: "//";
+  margin-left: 8px;
+  color: #ff725c;
+}
+.fracture__preset {
+  width: 150px;
+  justify-self: start;
+}
+.fracture__routing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.fracture__routing .vst-selector {
+  min-width: 132px;
+}
+.fracture__band-count {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  height: 32px;
+  border: 1px solid #3b4c57;
+  background: #0b1116;
+}
+.fracture__band-count button {
+  width: 30px;
+  border: 0;
+  background: #17242c;
+  color: #ff8b65;
+  cursor: pointer;
+}
+.fracture__band-count button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.fracture__band-count output {
+  min-width: 66px;
+  display: grid;
+  place-items: center;
+  color: #dce8ed;
+  font:
+    700 10px ui-monospace,
+    monospace;
+}
+.fracture__status {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+  color: #607681;
+  font:
+    700 9px ui-monospace,
+    monospace;
+  letter-spacing: 0.12em;
+}
+.fracture__status b {
+  color: #55c7ca;
+}
+
+.fracture__bands {
+  height: 224px;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  padding: 10px 12px 8px;
+}
+.fracture-band {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 37px;
+  grid-template-rows: 38px 1fr;
+  gap: 4px;
+  min-width: 0;
+  padding: 6px;
+  overflow: hidden;
+  border: 1px solid #263b47;
+  border-radius: 5px;
+  background: linear-gradient(155deg, #14212a, #0a0f14);
+}
+.fracture-band.is-selected {
+  border-color: #ff745d;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 116 93 / 28%),
+    0 0 15px rgb(255 91 76 / 11%);
+}
+.fracture-band.is-inactive {
+  opacity: 0.25;
+  filter: saturate(0.3);
+}
+.fracture-band__select {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: center;
+  border: 0;
+  padding: 0 3px;
+  background: transparent;
+  color: #d8e6eb;
+  cursor: pointer;
+  text-align: left;
+}
+.fracture-band__select span {
+  color: #ff795e;
+  font:
+    800 12px ui-monospace,
+    monospace;
+}
+.fracture-band__select strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    700 9px ui-monospace,
+    monospace;
+  text-transform: uppercase;
+}
+.fracture-band__switches {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.fracture-band__switches .vst-toggle {
+  min-width: 0;
+  width: 16px;
+  padding: 0;
+}
+.fracture-band__switches .vst-toggle i {
+  display: none;
+}
+.fracture-band__switches .vst-toggle span {
+  font-size: 8px;
+}
+.fracture-band .vst-fader {
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 2;
+  align-self: stretch;
+  justify-self: center;
+}
+.fracture-band__meter {
+  position: absolute;
+  right: 8px;
+  bottom: 13px;
+  width: 14px;
+  height: 112px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+.fracture .fracture-band__meter i {
+  flex: 1;
+  border-radius: 1px;
+  background: #263a43;
+}
+.fracture .fracture-band__meter i:nth-child(-n + 7) {
+  background: #2d7778;
+}
+.fracture-band.is-selected .fracture-band__meter i:nth-child(-n + 9) {
+  background: linear-gradient(90deg, #ef734e, #ffb25d);
+}
+
+.fracture__crossovers {
+  min-width: 0;
+  margin: 0;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 5px 18px 7px;
+  border-top: 1px solid #1e3039;
+  border-bottom: 1px solid #263842;
+  background: #0b1116;
+}
+.fracture__crossovers > .fracture__section-label {
+  width: 90px;
+  flex: 0 0 auto;
+}
+.fracture__crossovers .ui-knob {
+  flex: 1;
+  max-width: 88px;
+}
+.fracture__crossovers em {
+  color: #3e5b68;
+  font:
+    700 10px ui-monospace,
+    monospace;
+  letter-spacing: 0.16em;
+}
+
+.fracture__modules {
+  height: 281px;
+  display: grid;
+  grid-template-columns: 135px 295px 175px 1fr 180px 142px;
+  gap: 7px;
+  padding: 9px 10px 10px;
+}
+.fracture-module {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid #263a45;
+  border-radius: 5px;
+  background: linear-gradient(160deg, rgb(23 35 43 / 92%), rgb(10 15 20 / 95%));
+}
+.fracture-module__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.fracture-module__heading .vst-selector {
+  flex: 1;
+  min-width: 0;
+}
+.fracture-module__controls {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  gap: 6px;
+}
+.fracture-module--input {
+  align-items: center;
+}
+.fracture-module--input .fracture__section-label {
+  align-self: flex-start;
+}
+.fracture-module--engine .fracture-module__controls {
+  flex: 1;
+  align-items: center;
+}
+.fracture-module--filter .vst-selector {
+  width: 100%;
+}
+.fracture-module--filter .fracture-module__controls {
+  margin-top: 12px;
+}
+.fracture-module--compressor .fracture-module__controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  row-gap: 15px;
+}
+.fracture-module--feedback .fracture-module__controls {
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+}
+.fracture-module--output {
+  align-items: center;
+}
+.fracture-module--output .fracture__section-label {
+  align-self: flex-start;
+}
+.fracture__output-toggles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  width: 100%;
+}
+.fracture__bypass-message {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  border: 1px dashed #324b57;
+  color: #54717c;
+  font:
+    700 10px ui-monospace,
+    monospace;
+  letter-spacing: 0.13em;
+}
+
+.fracture .vst-selector {
+  gap: 3px;
+  color: #8296a0;
+  font:
+    700 8px ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+}
+.fracture .vst-selector select {
+  height: 28px;
+  min-width: 0;
+  border-color: #3a515e;
+  background: #0a1015;
+  color: #dce8ed;
+  font-size: 9px;
+}
+.fracture .vst-toggle {
+  min-height: 23px;
+  border-color: #334a56;
+  background: #111b21;
+  color: #8498a2;
+}
+.fracture .vst-toggle.is-on {
+  border-color: #ff725c;
+  color: #ffad83;
+  box-shadow: inset 0 0 8px rgb(255 91 76 / 18%);
+}
+.fracture .vst-toggle i {
+  background: currentColor;
+}
+.fracture .ui-knob__value {
+  font-size: 7px;
+}
+.fracture .ui-knob__label {
+  max-width: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fracture-band.is-selected .fracture-band__meter i:nth-child(7),
+  .fracture-band.is-selected .fracture-band__meter i:nth-child(8) {
+    animation: fracture-pulse 1.3s ease-in-out infinite alternate;
+  }
+}
+@keyframes fracture-pulse {
+  to {
+    opacity: 0.32;
+  }
+}

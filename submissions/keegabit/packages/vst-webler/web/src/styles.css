@@ -1,0 +1,436 @@
+.webler-editor {
+  --webler-blue: #3ba2c5;
+  --webler-red: #b94d45;
+  --webler-amber: #d09b26;
+  width: 1280px;
+  height: 252px;
+  overflow: hidden;
+  border: 1px solid #060808;
+  color: #a9b0b1;
+  background: #15191a;
+  box-shadow:
+    inset 0 0 0 1px #313738,
+    0 8px 24px rgb(0 0 0 / 48%);
+  font-family: Inter, Arial, sans-serif;
+  user-select: none;
+}
+.webler-editor * {
+  box-sizing: border-box;
+}
+.webler-header {
+  display: flex;
+  height: 55px;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 12px;
+  border-bottom: 2px solid #070909;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6px, rgb(0 0 0 / 20%) 6px 8px),
+    linear-gradient(#2b2e2e, #202323);
+  box-shadow: inset 0 1px #454949;
+}
+.webler-badge {
+  width: 48px;
+  height: 25px;
+  padding: 3px;
+  border: 1px solid #111;
+  background: #171918;
+}
+.webler-badge i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #fff49a, #b79b39 65%, #5f4c12);
+  box-shadow:
+    inset 0 0 4px #fff6a0,
+    0 0 5px rgb(255 210 70 / 34%);
+}
+.webler-master-controls {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  gap: 8px;
+}
+.webler-master-controls .ui-knob {
+  grid-template-columns: 34px 42px;
+  grid-template-rows: 1fr;
+  align-items: center;
+}
+.webler-master-controls .ui-knob__value {
+  display: none;
+}
+.webler-master-controls .ui-knob__label {
+  grid-column: 2;
+  grid-row: 1;
+}
+.webler-master-controls .vst-selector {
+  min-width: 62px;
+}
+.webler-master-controls .vst-toggle {
+  min-width: 42px;
+}
+.webler-master-controls .vst-toggle i {
+  width: 18px;
+  height: 18px;
+}
+.webler-wordmark {
+  display: grid;
+  margin-left: auto;
+  padding-left: 24px;
+  text-align: right;
+}
+.webler-wordmark strong {
+  color: #9da3a3;
+  font:
+    italic 800 25px / 0.9 Inter,
+    sans-serif;
+  letter-spacing: 0.12em;
+  text-shadow: 0 1px #020303;
+}
+.webler-wordmark small {
+  color: #626969;
+  font:
+    700 6px / 1.2 Inter,
+    sans-serif;
+  letter-spacing: 0.19em;
+}
+.webler-signal-strip {
+  display: grid;
+  height: 197px;
+  grid-template-columns: 215px 235px 310px 50px 185px 58px 125px 102px;
+}
+.webler-section {
+  position: relative;
+  min-width: 0;
+  border-right: 2px solid #080a0a;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgb(255 255 255 / 2%) 3px 4px),
+    linear-gradient(90deg, rgb(255 255 255 / 2%), transparent 18%, rgb(0 0 0 / 9%));
+}
+.webler-section::after {
+  position: absolute;
+  right: 3px;
+  bottom: 5px;
+  left: 3px;
+  height: 3px;
+  background: var(--section-accent);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--section-accent) 35%, transparent);
+  content: "";
+}
+.webler-section h2 {
+  height: 23px;
+  margin: 0;
+  padding: 7px 8px 0;
+  border-bottom: 1px solid #080a0a;
+  color: #d9dddd;
+  background: color-mix(in srgb, var(--section-accent) 78%, #222);
+  font:
+    750 8px / 1 Inter,
+    sans-serif;
+  letter-spacing: 0.07em;
+  text-align: center;
+}
+.webler-section__controls {
+  display: flex;
+  height: 166px;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  gap: 2px;
+  padding: 10px 4px 6px;
+  overflow: hidden;
+}
+.webler-section .vst-fader {
+  height: 142px;
+  grid-template-rows: 15px 1fr 14px;
+}
+.webler-section .vst-fader__rail {
+  height: 102px;
+}
+.webler-section .vst-fader input {
+  width: 102px;
+  margin: 42px 0 0 -42px;
+}
+.webler-section .vst-fader input {
+  accent-color: #98a2a3;
+}
+.webler-section .vst-toggle {
+  align-self: center;
+}
+.webler-section .vst-selector {
+  align-self: center;
+  min-width: 45px;
+  max-width: 61px;
+}
+.webler-control-stack {
+  display: flex;
+  height: 142px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.webler-control-stack .vst-toggle,
+.webler-control-stack .vst-selector,
+.webler-control-stack .vst-drag-value {
+  flex: 0 0 auto;
+  align-self: center;
+}
+.webler-control-stack .vst-toggle {
+  gap: 2px;
+}
+.webler-control-stack .vst-toggle i {
+  width: 18px;
+  height: 18px;
+}
+.webler-control-stack--arp-main {
+  min-width: 46px;
+  gap: 3px;
+}
+.webler-control-stack--arp-timing {
+  min-width: 53px;
+  gap: 14px;
+}
+.webler-control-stack--waves {
+  min-width: 30px;
+}
+.webler-section--arpeggiator .webler-section__controls {
+  gap: 4px;
+  padding-inline: 3px;
+}
+.webler-section--arpeggiator .vst-fader {
+  min-width: 21px;
+}
+.webler-section--arpeggiator .vst-toggle {
+  min-width: 24px;
+}
+.webler-section--arpeggiator .vst-selector {
+  min-width: 38px;
+  max-width: 53px;
+}
+.webler-section--arpeggiator,
+.webler-section--hpf,
+.webler-section--chorus {
+  --section-accent: var(--webler-blue);
+}
+.webler-section--lfo,
+.webler-section--dco,
+.webler-section--vcf,
+.webler-section--vca,
+.webler-section--envelope {
+  --section-accent: var(--webler-red);
+}
+.webler-section--dco .webler-section__controls {
+  display: block;
+  padding: 0 3px 6px;
+}
+.webler-section--lfo .vst-fader,
+.webler-section--dco .vst-fader {
+  min-width: 22px;
+}
+.webler-section--lfo .vst-toggle,
+.webler-section--dco > .webler-section__controls > .vst-toggle {
+  min-width: 27px;
+}
+.webler-section--lfo .vst-selector,
+.webler-section--dco > .webler-section__controls > .vst-selector {
+  min-width: 38px;
+  max-width: 43px;
+}
+.webler-dco-panel {
+  display: grid;
+  width: 100%;
+  height: 160px;
+  grid-template-columns: 68px minmax(0, 1fr) 70px;
+  grid-template-rows: 18px 142px;
+}
+.webler-dco-bracket {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 0 1px 3px;
+  color: #d5dddd;
+  font:
+    700 7px / 1 Inter,
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+.webler-dco-bracket::before {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  left: 4px;
+  height: 5px;
+  border-top: 1px solid #687274;
+  border-right: 1px solid #687274;
+  border-left: 1px solid #687274;
+  content: "";
+}
+.webler-dco-bracket--modulation {
+  grid-column: 1;
+}
+.webler-dco-bracket--levels {
+  grid-column: 3;
+}
+.webler-dco-faders {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  grid-row: 2;
+}
+.webler-dco-faders--modulation {
+  grid-column: 1;
+}
+.webler-dco-faders--levels {
+  grid-column: 3;
+}
+.webler-dco-faders .vst-fader {
+  min-width: 27px;
+}
+.webler-dco-faders .vst-fader__label {
+  visibility: hidden;
+}
+.webler-dco-center {
+  display: flex;
+  min-width: 0;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  padding: 20px 0 5px;
+}
+.webler-dco-center .vst-vertical-selector {
+  flex: 0 0 40px;
+  gap: 4px;
+  color: var(--vst-ui-muted);
+  font:
+    700 7px / 1 Inter,
+    sans-serif;
+  letter-spacing: 0.06em;
+}
+.webler-dco-center .vst-vertical-selector__track {
+  width: 16px;
+  height: 98px;
+  border: 0;
+  border-radius: 1px;
+  background: transparent;
+  box-shadow: none;
+}
+.webler-dco-center .vst-vertical-selector__track::before {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 7px;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, #627177 0 1px, transparent 1px 6px), #12191d;
+  box-shadow: inset 0 0 2px #000;
+  content: "";
+}
+.webler-dco-center .vst-vertical-selector__track i {
+  top: calc(4px + var(--vst-selector-position) * 84px);
+  left: 1px;
+  width: 14px;
+  height: 10px;
+  border-color: #566367;
+  border-radius: 2px;
+  background: linear-gradient(#a5afb0, #677477 48%, #344044 52%, #718084);
+  box-shadow:
+    inset 0 1px rgb(255 255 255 / 18%),
+    0 1px 2px #000;
+}
+.webler-dco-center .vst-vertical-selector__options {
+  height: 82px;
+  font-size: 7px;
+}
+.webler-dco-waves {
+  display: flex;
+  min-width: 0;
+  align-self: flex-start;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 7px;
+}
+.webler-dco-wave-unit {
+  display: grid;
+  width: 36px;
+  grid-template-rows: 15px 12px 28px 29px;
+  justify-items: center;
+}
+.webler-dco-wave-icon {
+  color: #dbe2e2;
+  font:
+    700 12px / 1 ui-monospace,
+    monospace;
+}
+.webler-dco-wave-icon--saw {
+  font-size: 19px;
+  transform: translateY(-3px);
+}
+.webler-dco-wave-icon--sub {
+  padding-top: 3px;
+  font-size: 8px;
+}
+.webler-dco-led {
+  width: 8px;
+  height: 8px;
+  border: 1px solid #050707;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #899394, #424a4c 38%, #111617 75%);
+  box-shadow:
+    0 0 0 1px #303738,
+    0 1px 2px #000;
+}
+.webler-dco-led.is-on {
+  background: radial-gradient(circle at 35% 30%, #ff9285, #e83730 38%, #53100d 75%);
+  box-shadow:
+    0 0 0 1px #49120e,
+    0 0 4px rgb(255 54 45 / 58%);
+}
+.webler-dco-wave-detail .vst-drag-value {
+  min-width: 30px;
+  gap: 2px;
+}
+.webler-dco-wave-detail .vst-drag-value__plate {
+  width: 30px;
+  height: 17px;
+}
+.webler-dco-wave-unit .vst-toggle {
+  position: relative;
+  min-width: 36px;
+  gap: 0;
+}
+.webler-dco-wave-unit .vst-toggle span {
+  display: none;
+}
+.webler-section--vcf .webler-section__controls {
+  gap: 0;
+  padding-inline: 1px;
+}
+.webler-section--vcf .vst-fader {
+  min-width: 24px;
+}
+.webler-section--vcf .vst-selector {
+  min-width: 38px;
+  max-width: 40px;
+}
+.webler-section--chorus {
+  border-right: 0;
+}
+.webler-section--chorus .webler-section__controls {
+  justify-content: center;
+  gap: 1px;
+  padding-inline: 1px;
+}
+.webler-section--chorus .vst-selector {
+  min-width: 40px;
+  max-width: 42px;
+}
+.webler-section--chorus .vst-toggle {
+  min-width: 31px;
+}
+.webler-editor :is(button, input, select):focus-visible {
+  outline: 1px solid #f7d45d;
+  outline-offset: 2px;
+}

@@ -1,0 +1,55 @@
+@import "@tap-daw/ui/styles.css";
+.simple-synth {
+  width: 520px;
+  height: 250px;
+  overflow: hidden;
+  border: 1px solid #34434a;
+  border-radius: 10px;
+  color: #edf3ee;
+  background: linear-gradient(145deg, #28343a, #11171a 70%);
+  box-shadow:
+    0 16px 36px #0009,
+    inset 0 1px #ffffff10;
+  font-family: Inter, system-ui, sans-serif;
+}
+.simple-synth header {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  border-bottom: 1px solid #080b0d;
+}
+.simple-synth header div {
+  display: grid;
+  gap: 4px;
+}
+.simple-synth header span,
+.simple-synth header em {
+  color: #85969d;
+  font-size: 9px;
+  font-style: normal;
+  letter-spacing: 0.2em;
+}
+.simple-synth header strong {
+  color: #d8f873;
+  font-size: 22px;
+  letter-spacing: 0.03em;
+}
+.simple-synth__controls {
+  display: grid;
+  grid-template-columns: 92px repeat(4, 1fr);
+  align-items: center;
+  gap: 18px 9px;
+  padding: 18px 20px;
+}
+.simple-synth .vst-selector {
+  grid-row: span 2;
+  align-self: stretch;
+}
+.simple-synth .vst-selector select {
+  width: 100%;
+}
+.simple-synth .ui-knob__indicator {
+  background: #d8f873;
+}

@@ -1,0 +1,132 @@
+@import "@tap-daw/ui/styles.css";
+
+.gridline-delay {
+  display: grid;
+  grid-template-columns: 120px 176px 142px 78px;
+  width: max-content;
+  overflow: hidden;
+  color: #e8eced;
+  border: 1px solid #171c21;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #2f3840, #1d242a 62%, #171c21);
+  box-shadow:
+    0 16px 40px #0009,
+    inset 0 1px #ffffff10;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.gridline-delay__brand {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 8px 13px;
+  border-bottom: 1px solid #101519;
+  color: #83929b;
+  font-size: 9px;
+  letter-spacing: 0.17em;
+}
+
+.gridline-delay__brand strong {
+  color: #9ae6cc;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.gridline-delay__section {
+  min-width: 0;
+  padding: 8px 7px 10px;
+  border-right: 1px solid #13191d;
+  box-shadow: inset -1px 0 #ffffff08;
+}
+
+.gridline-delay__section:last-child {
+  border-right: 0;
+}
+
+.gridline-delay h2 {
+  margin: 0 0 7px 2px;
+  color: #8da0a9;
+  font-size: 9px;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.gridline-delay__row,
+.gridline-delay__feedback-body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 5px;
+}
+
+.gridline-delay__row--single {
+  justify-content: center;
+}
+
+.gridline-delay .ui-knob--medium {
+  width: 58px;
+}
+
+.gridline-delay .ui-knob__dial {
+  width: 42px;
+  height: 42px;
+}
+
+.gridline-delay .ui-knob__indicator {
+  background: #8de1c4;
+}
+
+.gridline-delay .ui-knob__label {
+  color: #c5ced1;
+  font-size: 9px;
+}
+
+.gridline-delay .ui-knob__value {
+  font-size: 8px;
+}
+
+.gridline-delay__modes {
+  display: grid;
+  align-self: center;
+  gap: 4px;
+  width: 61px;
+}
+
+.gridline-delay__modes label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 0;
+  color: #aeb9bd;
+  border: 0;
+  background: transparent;
+  font:
+    8px / 1.2 Inter,
+    system-ui,
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gridline-delay__modes input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gridline-delay__modes i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid #66747b;
+  border-radius: 50%;
+  background: #11171a;
+  box-shadow: inset 0 1px 2px #000b;
+}
+
+.gridline-delay__modes input:checked + i {
+  border-color: #9ae6cc;
+  background: #9ae6cc;
+  box-shadow: 0 0 7px #65d7b799;
+}

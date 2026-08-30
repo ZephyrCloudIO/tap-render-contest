@@ -1,0 +1,193 @@
+export type GridlineActionStatus = "implemented" | "planned";
+
+export interface GridlineActionDefinition {
+  intent: string;
+  domain: string;
+  status: GridlineActionStatus;
+  description: string;
+  gui: boolean;
+  mcp: boolean;
+}
+
+const implemented = (
+  intent: string,
+  domain: string,
+  description: string,
+  gui = true,
+  mcp = true,
+): GridlineActionDefinition => ({ intent, domain, status: "implemented", description, gui, mcp });
+
+const planned = (
+  intent: string,
+  domain: string,
+  description: string,
+): GridlineActionDefinition => ({
+  intent,
+  domain,
+  status: "planned",
+  description,
+  gui: false,
+  mcp: false,
+});
+
+/**
+ * Canonical intent vocabulary shared by the GUI audit journal and MCP discovery.
+ * Planned entries reserve stable event names before their UI/audio implementation exists.
+ */
+export const GRIDLINE_ACTION_CATALOG: readonly GridlineActionDefinition[] = [
+  implemented("project.edit", "project", "Apply a compound project edit"),
+  implemented("assistant.batch", "project", "Apply one atomic assistant command", false, true),
+  implemented(
+    "composition.song.create",
+    "composition",
+    "Create a structured song scaffold",
+    false,
+    true,
+  ),
+  implemented(
+    "composition.song.generate",
+    "composition",
+    "Generate a complete arranged song",
+    false,
+    true,
+  ),
+  implemented(
+    "composition.chords.generate",
+    "composition",
+    "Generate a chord progression",
+    false,
+    true,
+  ),
+  implemented(
+    "composition.melody.generate",
+    "composition",
+    "Generate a scale-aware melody",
+    false,
+    true,
+  ),
+  implemented(
+    "composition.arp.generate",
+    "composition",
+    "Generate a chord-aware arpeggio",
+    false,
+    true,
+  ),
+  implemented(
+    "mixer.effect_chain.create",
+    "mixer",
+    "Build a musically appropriate effect chain",
+    false,
+    true,
+  ),
+  planned("project.create", "project", "Create a project"),
+  planned("project.select", "project", "Select a project"),
+  implemented("project.rename", "project", "Rename a project"),
+  planned("project.duplicate", "project", "Duplicate a project"),
+  planned("project.delete", "project", "Delete a project"),
+  implemented("history.undo", "history", "Undo one reversible action"),
+  implemented("history.redo", "history", "Redo one reversible action"),
+  implemented("transport.play", "transport", "Start playback"),
+  implemented("transport.pause", "transport", "Pause playback"),
+  implemented("transport.stop", "transport", "Stop and return playback"),
+  implemented("transport.seek", "transport", "Set the playback position"),
+  implemented("transport.record.toggle", "transport", "Toggle recording state"),
+  implemented("transport.mode.select", "transport", "Select pattern or song mode"),
+  implemented("transport.settings.edit", "transport", "Apply compound transport settings"),
+  implemented("transport.tempo.change", "transport", "Set tempo / playback speed"),
+  implemented("transport.swing.change", "transport", "Set project swing"),
+  implemented("transport.loop.change", "transport", "Set or clear the loop range"),
+  planned("transport.metronome.toggle", "transport", "Toggle the metronome"),
+  planned("transport.count_in.change", "transport", "Set recording count-in"),
+  implemented("track.create", "channel", "Create a channel"),
+  implemented("track.edit", "channel", "Apply a compound channel edit"),
+  implemented("track.delete", "channel", "Delete a channel"),
+  implemented("track.duplicate", "channel", "Duplicate a channel"),
+  implemented("track.reorder", "channel", "Move a channel"),
+  implemented("track.rename", "channel", "Rename a channel"),
+  implemented("track.color.change", "channel", "Set a channel color"),
+  implemented("track.volume.change", "channel", "Set channel volume"),
+  implemented("track.pan.change", "channel", "Set channel pan"),
+  implemented("track.mute.toggle", "channel", "Mute or unmute a channel"),
+  implemented("track.solo.toggle", "channel", "Solo or unsolo a channel"),
+  implemented("track.arm.toggle", "channel", "Arm or disarm a channel", false, true),
+  implemented("track.route.change", "channel", "Route a channel to a mixer insert"),
+  implemented("channel.note.trigger", "channel", "Trigger MIDI notes in real time", false, true),
+  implemented("drum.steps.paint", "channel", "Paint multiple step-sequencer cells atomically"),
+  implemented("drum.steps.set", "channel", "Replace or add step-sequencer cells", false, true),
+  implemented("drum.edit", "channel", "Apply a compound drum-grid edit"),
+  implemented("pattern.create", "pattern", "Create a pattern"),
+  implemented("pattern.edit", "pattern", "Apply a compound pattern edit"),
+  implemented("pattern.delete", "pattern", "Delete a pattern"),
+  implemented("pattern.duplicate", "pattern", "Duplicate a pattern"),
+  implemented("pattern.rename", "pattern", "Rename a pattern"),
+  implemented("pattern.resize", "pattern", "Change pattern length"),
+  implemented("pattern.color.change", "pattern", "Set a pattern color"),
+  implemented("clip.create", "clip", "Create a clip"),
+  implemented("clip.delete", "clip", "Delete a clip"),
+  implemented("clip.duplicate", "clip", "Duplicate a clip"),
+  implemented("clip.move", "clip", "Move a clip"),
+  implemented("clip.resize", "clip", "Resize a clip"),
+  implemented("clip.rename", "clip", "Rename a clip"),
+  implemented("clip.mute.toggle", "clip", "Mute or unmute a playlist clip"),
+  implemented("playlist.item.create", "playlist", "Place a pattern in the playlist"),
+  implemented("playlist.edit", "playlist", "Apply a compound playlist edit"),
+  implemented("playlist.item.edit", "playlist", "Move or resize playlist items"),
+  implemented("playlist.item.delete", "playlist", "Delete playlist items"),
+  implemented("playlist.item.duplicate", "playlist", "Duplicate playlist items"),
+  implemented("playlist.audio.create", "playlist", "Place an audio clip in the playlist"),
+  implemented(
+    "playlist.audio.edit",
+    "playlist",
+    "Move, trim, stretch, mute, or gain an audio clip",
+  ),
+  implemented("playlist.audio.delete", "playlist", "Delete an audio clip from the playlist"),
+  implemented("playlist.track.edit", "playlist", "Edit playlist lane properties"),
+  implemented("note.create", "piano-roll", "Add one MIDI note"),
+  implemented("note.edit", "piano-roll", "Apply a compound note edit"),
+  implemented("note.bulk.add", "piano-roll", "Add notes or chords atomically"),
+  implemented("note.bulk.edit", "piano-roll", "Move, resize, or change note properties atomically"),
+  implemented("note.bulk.delete", "piano-roll", "Delete matching or selected notes atomically"),
+  implemented("note.bulk.duplicate", "piano-roll", "Duplicate notes atomically"),
+  implemented("note.clear", "piano-roll", "Clear all notes from a clip"),
+  implemented("note.paste", "piano-roll", "Paste MIDI notes atomically"),
+  implemented("note.import", "piano-roll", "Import MIDI into a clip atomically"),
+  implemented("piano_roll.auto_trigger", "piano-roll", "Play the active pattern from the start"),
+  implemented("mixer.channel.create", "mixer", "Create a mixer insert"),
+  implemented("mixer.edit", "mixer", "Apply a compound mixer edit"),
+  implemented("mixer.channel.delete", "mixer", "Delete a mixer insert"),
+  implemented("mixer.channel.edit", "mixer", "Set name, color, volume, pan, mute, solo, or width"),
+  implemented("mixer.route.edit", "mixer", "Set master routing and sends"),
+  implemented("plugin.create", "plugin", "Add an effect plugin"),
+  implemented("plugin.edit", "plugin", "Apply a compound plugin edit"),
+  implemented("plugin.delete", "plugin", "Delete an effect plugin"),
+  implemented("plugin.replace", "plugin", "Replace an effect plugin"),
+  implemented("plugin.reorder", "plugin", "Reorder effect plugins"),
+  implemented("plugin.enable.toggle", "plugin", "Enable or bypass a plugin"),
+  implemented("plugin.parameter.change", "plugin", "Commit one parameter gesture"),
+  implemented("plugin.preset.navigate", "plugin", "Navigate available instrument presets"),
+  implemented("plugin.preset.apply", "plugin", "Apply a plugin preset atomically"),
+  implemented("plugin.preset.save", "plugin", "Save the current plugin state as a preset"),
+  implemented("plugin.preset.delete", "plugin", "Delete a user plugin preset"),
+  implemented("sample.import", "library", "Import samples into the library"),
+  implemented("library.edit", "library", "Apply a compound sample-library edit"),
+  implemented("sample.import.assign", "library", "Import and assign a sample atomically"),
+  implemented("sample.assign", "library", "Assign a sample to a sampler or drum pad"),
+  implemented("sample.folder.create", "library", "Create a sample folder"),
+  implemented("sample.folder.move", "library", "Move a sample folder"),
+  implemented("sample.move", "library", "Move a sample asset"),
+  planned("sample.delete", "library", "Delete a sample asset"),
+  implemented("automation.lane.create", "automation", "Create an automation lane"),
+  implemented("automation.point.edit", "automation", "Create, move, or delete automation points"),
+  planned("marker.create", "arrangement", "Create a song marker"),
+  planned("marker.edit", "arrangement", "Rename or move a song marker"),
+  planned("time_signature.change", "transport", "Set the time signature"),
+  planned("audio.record.commit", "recording", "Commit a recorded audio take"),
+  planned("midi.record.commit", "recording", "Commit a recorded MIDI take"),
+  implemented("window.toggle", "workspace", "Show, hide, or toggle a DAW window"),
+] as const;
+
+export type GridlineActionName = (typeof GRIDLINE_ACTION_CATALOG)[number]["intent"];
+
+export function actionDefinition(intent: string): GridlineActionDefinition | undefined {
+  return GRIDLINE_ACTION_CATALOG.find((entry) => entry.intent === intent);
+}

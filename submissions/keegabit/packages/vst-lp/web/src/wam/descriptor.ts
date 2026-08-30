@@ -1,0 +1,26 @@
+import type { WamDescriptor } from "@webaudiomodules/api";
+
+export const lpDescriptor: WamDescriptor = {
+  identifier: "audio.gridline.lp",
+  name: "Gridline LP",
+  vendor: "Gridline Audio",
+  description: "A compact resonant low-pass filter",
+  version: "0.1.0",
+  apiVersion: "2.0.0",
+  thumbnail: "",
+  keywords: ["effect", "filter", "low-pass"],
+  isInstrument: false,
+  website: "",
+  hasAudioInput: true,
+  hasAudioOutput: true,
+  hasAutomationInput: true,
+  hasAutomationOutput: false,
+  hasMidiInput: false,
+  hasMidiOutput: false,
+  hasMpeInput: false,
+  hasMpeOutput: false,
+  hasOscInput: false,
+  hasOscOutput: false,
+  hasSysexInput: false,
+  hasSysexOutput: false,
+};

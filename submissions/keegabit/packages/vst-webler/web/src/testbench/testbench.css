@@ -1,0 +1,16 @@
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+body {
+  background: #090b0c;
+}
+.webler-testbench {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+}

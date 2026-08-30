@@ -1,0 +1,26 @@
+import type { WamDescriptor } from "@webaudiomodules/api";
+
+export const delayDescriptor: WamDescriptor = {
+  identifier: "audio.gridline.delay",
+  name: "Gridline Delay",
+  vendor: "Gridline Audio",
+  description: "A tempo-aware stereo feedback delay",
+  version: "0.1.0",
+  apiVersion: "2.0.0",
+  thumbnail: "",
+  keywords: ["effect", "delay", "echo", "ping-pong"],
+  isInstrument: false,
+  website: "",
+  hasAudioInput: true,
+  hasAudioOutput: true,
+  hasAutomationInput: true,
+  hasAutomationOutput: false,
+  hasMidiInput: false,
+  hasMidiOutput: false,
+  hasMpeInput: false,
+  hasMpeOutput: false,
+  hasOscInput: false,
+  hasOscOutput: false,
+  hasSysexInput: false,
+  hasSysexOutput: false,
+};

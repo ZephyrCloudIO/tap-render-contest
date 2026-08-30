@@ -1,0 +1,2 @@
+export const CLEAR_PIANO_ROLL_SELECTION_ON_BLUR =
+  import.meta.env.PUBLIC_CLEAR_PIANO_ROLL_SELECTION_ON_BLUR !== "false";

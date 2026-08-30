@@ -1,0 +1,13 @@
+{
+  "name": "@tap-daw/audio-engine",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./transport": "./src/transport.ts"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}

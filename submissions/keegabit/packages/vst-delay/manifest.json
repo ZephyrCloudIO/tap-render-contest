@@ -1,0 +1,47 @@
+{
+  "manifestVersion": 2,
+  "id": "audio.gridline.delay",
+  "slug": "delay",
+  "name": "Gridline Delay",
+  "vendor": "Gridline Audio",
+  "description": "A tempo-aware stereo feedback delay.",
+  "kind": "effect",
+  "formats": ["wam2", "vst3"],
+  "editor": { "width": 518, "height": 146.5 },
+  "preview": "preview.png",
+  "audio": {
+    "inputs": 1,
+    "outputs": 1,
+    "channels": "explicit-stereo",
+    "latencySamples": 0,
+    "tailSeconds": 8.5
+  },
+  "state": {
+    "schemaVersion": 1,
+    "format": "gridline-plugin-state",
+    "presetPolicy": "parameters-only"
+  },
+  "parameterSource": "web/src/parameters.ts",
+  "parameterIds": [
+    "input_pan",
+    "input_vol",
+    "feedback_mode",
+    "feedback_vol",
+    "feedback_cut",
+    "time",
+    "offset",
+    "dry_vol"
+  ],
+  "parameterTypes": { "default": "continuous", "overrides": { "feedback_mode": "enum" } },
+  "native": {
+    "bundleId": "audio.gridline.delay",
+    "manufacturerCode": "Grid",
+    "pluginCode": "Gdly"
+  },
+  "presets": {
+    "factory": "web/src/presets.ts",
+    "userState": "state.parameters + state.extension.tempo",
+    "user": true,
+    "selector": "@tap-daw/vst-ui-kit/PluginPresetSelector"
+  }
+}

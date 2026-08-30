@@ -1,0 +1,26 @@
+import type { WamDescriptor } from "@webaudiomodules/api";
+
+export const busCompressorDescriptor: WamDescriptor = {
+  identifier: "audio.gridline.bus-compressor",
+  name: "Bus Compressor",
+  vendor: "Gridline Audio",
+  description: "Variable-knee compression, expansion, TCR, sidechain detection, and peak limiting",
+  version: "0.2.0",
+  apiVersion: "2.0.0",
+  thumbnail: "",
+  keywords: ["effect", "compressor", "dynamics", "sidechain", "limiter"],
+  isInstrument: false,
+  website: "",
+  hasAudioInput: true,
+  hasAudioOutput: true,
+  hasAutomationInput: true,
+  hasAutomationOutput: false,
+  hasMidiInput: false,
+  hasMidiOutput: false,
+  hasMpeInput: false,
+  hasMpeOutput: false,
+  hasOscInput: false,
+  hasOscOutput: false,
+  hasSysexInput: false,
+  hasSysexOutput: false,
+};
